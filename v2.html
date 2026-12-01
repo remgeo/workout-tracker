@@ -55,16 +55,13 @@
     .day-header { font-weight:700; font-size:14px; }
     .meta { color:#6b7280; font-size:12px; }
 
-    .core-header, .iso-header { font-size: 13px; color:#6b7280; font-weight:700; padding:8px 2px; }
-
     /* small table-like list for exercises within a day */
     .exercise-row { display:flex; justify-content:space-between; gap:12px; padding:8px 0; align-items:center; border-bottom:1px dashed #f3f4f6; }
     .exercise-row:last-child { border-bottom: 0; }
     .exercise-name { font-weight:600; }
-    .set-meta { color:#6b7280; font-size:13px; }
     .small-pill { background:#f8fafc; color:#374151; padding:6px 8px; border-radius:8px; font-size:13px; }
 
-    /* Remove number input spinners on plate inputs for cleaner mobile look */
+    /* Remove number input spinners for cleaner mobile look */
     input[type=number]::-webkit-inner-spin-button,
     input[type=number]::-webkit-outer-spin-button {
       -webkit-appearance: none;
@@ -103,7 +100,6 @@
       <section class="bg-white rounded-2xl shadow-sm p-6">
         <div class="flex items-center justify-between gap-2 mb-4">
           <h2 class="text-xl font-bold">Squats</h2>
-          <!-- Variant Toggle -->
           <div class="inline-flex bg-gray-100 p-1 rounded-xl border border-gray-200" role="group" aria-label="Squat Variation">
             <button type="button" id="squats-var-legpress" onclick="setSquatVariant('Leg Press')" class="px-3 py-1.5 rounded-lg text-xs font-semibold transition-all bg-white text-blue-600 shadow-sm">
               Leg Press
@@ -116,7 +112,6 @@
         <input type="hidden" id="squats-variant-val" value="Leg Press">
 
         <div class="space-y-6">
-          <!-- SET 1 with Plate Calculator -->
           <div>
             <div class="flex items-center justify-between mb-3">
               <p class="font-medium text-gray-700">SET 1</p>
@@ -124,8 +119,6 @@
                 Total: <span id="squats-1-total">0</span> lbs
               </div>
             </div>
-
-            <!-- Plate Inputs: 45, 35, 25, 10, 5 -->
             <div class="grid grid-cols-5 gap-2 mb-4" data-plate-calc="squats" data-set="1">
               <div class="flex flex-col items-center bg-gray-50 border border-gray-200 rounded-xl p-2">
                 <span class="text-xs font-bold text-gray-600 mb-1">45</span>
@@ -149,19 +142,12 @@
               </div>
             </div>
             <input type="hidden" data-ex="squats" data-set="1" value="">
-
             <div class="reps-wrap" data-reps="squats-1">
-              <div class="rep-circle" data-rep="4">4</div>
-              <div class="rep-circle" data-rep="5">5</div>
-              <div class="rep-circle" data-rep="6">6</div>
-              <div class="rep-circle" data-rep="7">7</div>
-              <div class="rep-circle" data-rep="8">8</div>
-              <div class="rep-circle" data-rep="9">9</div>
-              <div class="rep-circle" data-rep="10">10</div>
+              <div class="rep-circle" data-rep="4">4</div><div class="rep-circle" data-rep="5">5</div><div class="rep-circle" data-rep="6">6</div>
+              <div class="rep-circle" data-rep="7">7</div><div class="rep-circle" data-rep="8">8</div><div class="rep-circle" data-rep="9">9</div><div class="rep-circle" data-rep="10">10</div>
             </div>
           </div>
 
-          <!-- SET 2 with Plate Calculator -->
           <div>
             <div class="flex items-center justify-between mb-3">
               <p class="font-medium text-gray-700">SET 2</p>
@@ -169,8 +155,6 @@
                 Total: <span id="squats-2-total">0</span> lbs
               </div>
             </div>
-
-            <!-- Plate Inputs: 45, 35, 25, 10, 5 -->
             <div class="grid grid-cols-5 gap-2 mb-4" data-plate-calc="squats" data-set="2">
               <div class="flex flex-col items-center bg-gray-50 border border-gray-200 rounded-xl p-2">
                 <span class="text-xs font-bold text-gray-600 mb-1">45</span>
@@ -194,73 +178,88 @@
               </div>
             </div>
             <input type="hidden" data-ex="squats" data-set="2" value="">
-
             <div class="reps-wrap" data-reps="squats-2">
-              <div class="rep-circle" data-rep="6">6</div>
-              <div class="rep-circle" data-rep="7">7</div>
-              <div class="rep-circle" data-rep="8">8</div>
-              <div class="rep-circle" data-rep="9">9</div>
-              <div class="rep-circle" data-rep="10">10</div>
-              <div class="rep-circle" data-rep="11">11</div>
-              <div class="rep-circle" data-rep="12">12</div>
+              <div class="rep-circle" data-rep="6">6</div><div class="rep-circle" data-rep="7">7</div><div class="rep-circle" data-rep="8">8</div>
+              <div class="rep-circle" data-rep="9">9</div><div class="rep-circle" data-rep="10">10</div><div class="rep-circle" data-rep="11">11</div><div class="rep-circle" data-rep="12">12</div>
             </div>
           </div>
         </div>
       </section>
 
-      <!-- Deadlift -->
+      <!-- Deadlift (with Plate Calculator) -->
       <section class="bg-white rounded-2xl shadow-sm p-6">
         <h2 class="text-xl font-bold mb-1">Hip Hinges</h2>
         <p class="text-sm text-gray-600 mb-5">Deadlift</p>
         <div class="space-y-6">
           <div>
-            <p class="font-medium mb-3 text-gray-700">SET 1</p>
-            <div class="flex items-center gap-4 flex-wrap">
-              <input type="number" placeholder="lbs" class="w-28 px-4 py-3 border border-gray-300 rounded-xl text-center text-lg outline-none" data-ex="deadlift" data-set="1">
-              <div class="reps-wrap" data-reps="deadlift-1">
-                <div class="rep-circle" data-rep="4">4</div><div class="rep-circle" data-rep="5">5</div><div class="rep-circle" data-rep="6">6</div>
-                <div class="rep-circle" data-rep="7">7</div><div class="rep-circle" data-rep="8">8</div><div class="rep-circle" data-rep="9">9</div><div class="rep-circle" data-rep="10">10</div>
+            <div class="flex items-center justify-between mb-3">
+              <p class="font-medium text-gray-700">SET 1</p>
+              <div class="bg-blue-50 border border-blue-200 text-blue-800 px-3 py-1 rounded-lg text-sm font-bold">
+                Total: <span id="deadlift-1-total">0</span> lbs
               </div>
+            </div>
+            <div class="grid grid-cols-5 gap-2 mb-4" data-plate-calc="deadlift" data-set="1">
+              <div class="flex flex-col items-center bg-gray-50 border border-gray-200 rounded-xl p-2">
+                <span class="text-xs font-bold text-gray-600 mb-1">45</span>
+                <input type="number" min="0" inputmode="numeric" placeholder="0" data-plate="45" oninput="calculatePlates('deadlift', 1)" class="w-full text-center font-bold text-base bg-white border border-gray-300 rounded-lg py-1.5 outline-none focus:border-blue-500">
+              </div>
+              <div class="flex flex-col items-center bg-gray-50 border border-gray-200 rounded-xl p-2">
+                <span class="text-xs font-bold text-gray-600 mb-1">35</span>
+                <input type="number" min="0" inputmode="numeric" placeholder="0" data-plate="35" oninput="calculatePlates('deadlift', 1)" class="w-full text-center font-bold text-base bg-white border border-gray-300 rounded-lg py-1.5 outline-none focus:border-blue-500">
+              </div>
+              <div class="flex flex-col items-center bg-gray-50 border border-gray-200 rounded-xl p-2">
+                <span class="text-xs font-bold text-gray-600 mb-1">25</span>
+                <input type="number" min="0" inputmode="numeric" placeholder="0" data-plate="25" oninput="calculatePlates('deadlift', 1)" class="w-full text-center font-bold text-base bg-white border border-gray-300 rounded-lg py-1.5 outline-none focus:border-blue-500">
+              </div>
+              <div class="flex flex-col items-center bg-gray-50 border border-gray-200 rounded-xl p-2">
+                <span class="text-xs font-bold text-gray-600 mb-1">10</span>
+                <input type="number" min="0" inputmode="numeric" placeholder="0" data-plate="10" oninput="calculatePlates('deadlift', 1)" class="w-full text-center font-bold text-base bg-white border border-gray-300 rounded-lg py-1.5 outline-none focus:border-blue-500">
+              </div>
+              <div class="flex flex-col items-center bg-gray-50 border border-gray-200 rounded-xl p-2">
+                <span class="text-xs font-bold text-gray-600 mb-1">5</span>
+                <input type="number" min="0" inputmode="numeric" placeholder="0" data-plate="5" oninput="calculatePlates('deadlift', 1)" class="w-full text-center font-bold text-base bg-white border border-gray-300 rounded-lg py-1.5 outline-none focus:border-blue-500">
+              </div>
+            </div>
+            <input type="hidden" data-ex="deadlift" data-set="1" value="">
+            <div class="reps-wrap" data-reps="deadlift-1">
+              <div class="rep-circle" data-rep="4">4</div><div class="rep-circle" data-rep="5">5</div><div class="rep-circle" data-rep="6">6</div>
+              <div class="rep-circle" data-rep="7">7</div><div class="rep-circle" data-rep="8">8</div><div class="rep-circle" data-rep="9">9</div><div class="rep-circle" data-rep="10">10</div>
             </div>
           </div>
 
           <div>
-            <p class="font-medium mb-3 text-gray-700">SET 2</p>
-            <div class="flex items-center gap-4 flex-wrap">
-              <input type="number" placeholder="lbs" class="w-28 px-4 py-3 border border-gray-300 rounded-xl text-center text-lg outline-none" data-ex="deadlift" data-set="2">
-              <div class="reps-wrap" data-reps="deadlift-2">
-                <div class="rep-circle" data-rep="6">6</div><div class="rep-circle" data-rep="7">7</div><div class="rep-circle" data-rep="8">8</div>
-                <div class="rep-circle" data-rep="9">9</div><div class="rep-circle" data-rep="10">10</div><div class="rep-circle" data-rep="11">11</div><div class="rep-circle" data-rep="12">12</div>
+            <div class="flex items-center justify-between mb-3">
+              <p class="font-medium text-gray-700">SET 2</p>
+              <div class="bg-blue-50 border border-blue-200 text-blue-800 px-3 py-1 rounded-lg text-sm font-bold">
+                Total: <span id="deadlift-2-total">0</span> lbs
               </div>
             </div>
-          </div>
-        </div>
-      </section>
-
-      <!-- Pull-ups -->
-      <section class="bg-white rounded-2xl shadow-sm p-6">
-        <h2 class="text-xl font-bold mb-1">Vertical Pulls</h2>
-        <p class="text-sm text-gray-600 mb-5">Pull-ups</p>
-        <div class="space-y-6">
-          <div>
-            <p class="font-medium mb-3 text-gray-700">SET 1</p>
-            <div class="flex items-center gap-4 flex-wrap">
-              <input type="number" placeholder="lbs" class="w-28 px-4 py-3 border border-gray-300 rounded-xl text-center text-lg outline-none" data-ex="pullups" data-set="1">
-              <div class="reps-wrap" data-reps="pullups-1">
-                <div class="rep-circle" data-rep="4">4</div><div class="rep-circle" data-rep="5">5</div><div class="rep-circle" data-rep="6">6</div>
-                <div class="rep-circle" data-rep="7">7</div><div class="rep-circle" data-rep="8">8</div><div class="rep-circle" data-rep="9">9</div><div class="rep-circle" data-rep="10">10</div>
+            <div class="grid grid-cols-5 gap-2 mb-4" data-plate-calc="deadlift" data-set="2">
+              <div class="flex flex-col items-center bg-gray-50 border border-gray-200 rounded-xl p-2">
+                <span class="text-xs font-bold text-gray-600 mb-1">45</span>
+                <input type="number" min="0" inputmode="numeric" placeholder="0" data-plate="45" oninput="calculatePlates('deadlift', 2)" class="w-full text-center font-bold text-base bg-white border border-gray-300 rounded-lg py-1.5 outline-none focus:border-blue-500">
+              </div>
+              <div class="flex flex-col items-center bg-gray-50 border border-gray-200 rounded-xl p-2">
+                <span class="text-xs font-bold text-gray-600 mb-1">35</span>
+                <input type="number" min="0" inputmode="numeric" placeholder="0" data-plate="35" oninput="calculatePlates('deadlift', 2)" class="w-full text-center font-bold text-base bg-white border border-gray-300 rounded-lg py-1.5 outline-none focus:border-blue-500">
+              </div>
+              <div class="flex flex-col items-center bg-gray-50 border border-gray-200 rounded-xl p-2">
+                <span class="text-xs font-bold text-gray-600 mb-1">25</span>
+                <input type="number" min="0" inputmode="numeric" placeholder="0" data-plate="25" oninput="calculatePlates('deadlift', 2)" class="w-full text-center font-bold text-base bg-white border border-gray-300 rounded-lg py-1.5 outline-none focus:border-blue-500">
+              </div>
+              <div class="flex flex-col items-center bg-gray-50 border border-gray-200 rounded-xl p-2">
+                <span class="text-xs font-bold text-gray-600 mb-1">10</span>
+                <input type="number" min="0" inputmode="numeric" placeholder="0" data-plate="10" oninput="calculatePlates('deadlift', 2)" class="w-full text-center font-bold text-base bg-white border border-gray-300 rounded-lg py-1.5 outline-none focus:border-blue-500">
+              </div>
+              <div class="flex flex-col items-center bg-gray-50 border border-gray-200 rounded-xl p-2">
+                <span class="text-xs font-bold text-gray-600 mb-1">5</span>
+                <input type="number" min="0" inputmode="numeric" placeholder="0" data-plate="5" oninput="calculatePlates('deadlift', 2)" class="w-full text-center font-bold text-base bg-white border border-gray-300 rounded-lg py-1.5 outline-none focus:border-blue-500">
               </div>
             </div>
-          </div>
-
-          <div>
-            <p class="font-medium mb-3 text-gray-700">SET 2</p>
-            <div class="flex items-center gap-4 flex-wrap">
-              <input type="number" placeholder="lbs" class="w-28 px-4 py-3 border border-gray-300 rounded-xl text-center text-lg outline-none" data-ex="pullups" data-set="2">
-              <div class="reps-wrap" data-reps="pullups-2">
-                <div class="rep-circle" data-rep="6">6</div><div class="rep-circle" data-rep="7">7</div><div class="rep-circle" data-rep="8">8</div>
-                <div class="rep-circle" data-rep="9">9</div><div class="rep-circle" data-rep="10">10</div><div class="rep-circle" data-rep="11">11</div><div class="rep-circle" data-rep="12">12</div>
-              </div>
+            <input type="hidden" data-ex="deadlift" data-set="2" value="">
+            <div class="reps-wrap" data-reps="deadlift-2">
+              <div class="rep-circle" data-rep="6">6</div><div class="rep-circle" data-rep="7">7</div><div class="rep-circle" data-rep="8">8</div>
+              <div class="rep-circle" data-rep="9">9</div><div class="rep-circle" data-rep="10">10</div><div class="rep-circle" data-rep="11">11</div><div class="rep-circle" data-rep="12">12</div>
             </div>
           </div>
         </div>
@@ -271,38 +270,103 @@
         <span class="bg-blue-100 text-blue-800 px-4 py-1.5 rounded-full text-sm font-bold tracking-wider">ISOLATION</span>
       </div>
 
-      <!-- Calves -->
+      <!-- Calves (first under ISOLATION, following Deadlift, with Plate Calculator) -->
       <section class="bg-white rounded-2xl shadow-sm p-6">
         <h2 class="text-xl font-bold mb-1">Calves</h2>
         <p class="text-sm text-gray-600 mb-5">Calf Raises</p>
         <div class="space-y-6">
           <div>
-            <p class="font-medium mb-3 text-gray-700">SET 1</p>
-            <div class="flex items-center gap-4 flex-wrap">
-              <input type="number" placeholder="lbs" class="w-28 px-4 py-3 border border-gray-300 rounded-xl text-center text-lg outline-none" data-ex="calfraises" data-set="1">
-              <div class="reps-wrap" data-reps="calfraises-1">
-                <div class="rep-circle" data-rep="10">10</div>
-                <div class="rep-circle" data-rep="11">11</div>
-                <div class="rep-circle" data-rep="12">12</div>
-                <div class="rep-circle" data-rep="13">13</div>
-                <div class="rep-circle" data-rep="14">14</div>
-                <div class="rep-circle" data-rep="15">15</div>
+            <div class="flex items-center justify-between mb-3">
+              <p class="font-medium text-gray-700">SET 1</p>
+              <div class="bg-blue-50 border border-blue-200 text-blue-800 px-3 py-1 rounded-lg text-sm font-bold">
+                Total: <span id="calfraises-1-total">0</span> lbs
               </div>
+            </div>
+            <div class="grid grid-cols-5 gap-2 mb-4" data-plate-calc="calfraises" data-set="1">
+              <div class="flex flex-col items-center bg-gray-50 border border-gray-200 rounded-xl p-2">
+                <span class="text-xs font-bold text-gray-600 mb-1">45</span>
+                <input type="number" min="0" inputmode="numeric" placeholder="0" data-plate="45" oninput="calculatePlates('calfraises', 1)" class="w-full text-center font-bold text-base bg-white border border-gray-300 rounded-lg py-1.5 outline-none focus:border-blue-500">
+              </div>
+              <div class="flex flex-col items-center bg-gray-50 border border-gray-200 rounded-xl p-2">
+                <span class="text-xs font-bold text-gray-600 mb-1">35</span>
+                <input type="number" min="0" inputmode="numeric" placeholder="0" data-plate="35" oninput="calculatePlates('calfraises', 1)" class="w-full text-center font-bold text-base bg-white border border-gray-300 rounded-lg py-1.5 outline-none focus:border-blue-500">
+              </div>
+              <div class="flex flex-col items-center bg-gray-50 border border-gray-200 rounded-xl p-2">
+                <span class="text-xs font-bold text-gray-600 mb-1">25</span>
+                <input type="number" min="0" inputmode="numeric" placeholder="0" data-plate="25" oninput="calculatePlates('calfraises', 1)" class="w-full text-center font-bold text-base bg-white border border-gray-300 rounded-lg py-1.5 outline-none focus:border-blue-500">
+              </div>
+              <div class="flex flex-col items-center bg-gray-50 border border-gray-200 rounded-xl p-2">
+                <span class="text-xs font-bold text-gray-600 mb-1">10</span>
+                <input type="number" min="0" inputmode="numeric" placeholder="0" data-plate="10" oninput="calculatePlates('calfraises', 1)" class="w-full text-center font-bold text-base bg-white border border-gray-300 rounded-lg py-1.5 outline-none focus:border-blue-500">
+              </div>
+              <div class="flex flex-col items-center bg-gray-50 border border-gray-200 rounded-xl p-2">
+                <span class="text-xs font-bold text-gray-600 mb-1">5</span>
+                <input type="number" min="0" inputmode="numeric" placeholder="0" data-plate="5" oninput="calculatePlates('calfraises', 1)" class="w-full text-center font-bold text-base bg-white border border-gray-300 rounded-lg py-1.5 outline-none focus:border-blue-500">
+              </div>
+            </div>
+            <input type="hidden" data-ex="calfraises" data-set="1" value="">
+            <div class="reps-wrap" data-reps="calfraises-1">
+              <div class="rep-circle" data-rep="10">10</div><div class="rep-circle" data-rep="11">11</div><div class="rep-circle" data-rep="12">12</div>
+              <div class="rep-circle" data-rep="13">13</div><div class="rep-circle" data-rep="14">14</div><div class="rep-circle" data-rep="15">15</div>
+            </div>
+          </div>
+
+          <div>
+            <div class="flex items-center justify-between mb-3">
+              <p class="font-medium text-gray-700">SET 2</p>
+              <div class="bg-blue-50 border border-blue-200 text-blue-800 px-3 py-1 rounded-lg text-sm font-bold">
+                Total: <span id="calfraises-2-total">0</span> lbs
+              </div>
+            </div>
+            <div class="grid grid-cols-5 gap-2 mb-4" data-plate-calc="calfraises" data-set="2">
+              <div class="flex flex-col items-center bg-gray-50 border border-gray-200 rounded-xl p-2">
+                <span class="text-xs font-bold text-gray-600 mb-1">45</span>
+                <input type="number" min="0" inputmode="numeric" placeholder="0" data-plate="45" oninput="calculatePlates('calfraises', 2)" class="w-full text-center font-bold text-base bg-white border border-gray-300 rounded-lg py-1.5 outline-none focus:border-blue-500">
+              </div>
+              <div class="flex flex-col items-center bg-gray-50 border border-gray-200 rounded-xl p-2">
+                <span class="text-xs font-bold text-gray-600 mb-1">35</span>
+                <input type="number" min="0" inputmode="numeric" placeholder="0" data-plate="35" oninput="calculatePlates('calfraises', 2)" class="w-full text-center font-bold text-base bg-white border border-gray-300 rounded-lg py-1.5 outline-none focus:border-blue-500">
+              </div>
+              <div class="flex flex-col items-center bg-gray-50 border border-gray-200 rounded-xl p-2">
+                <span class="text-xs font-bold text-gray-600 mb-1">25</span>
+                <input type="number" min="0" inputmode="numeric" placeholder="0" data-plate="25" oninput="calculatePlates('calfraises', 2)" class="w-full text-center font-bold text-base bg-white border border-gray-300 rounded-lg py-1.5 outline-none focus:border-blue-500">
+              </div>
+              <div class="flex flex-col items-center bg-gray-50 border border-gray-200 rounded-xl p-2">
+                <span class="text-xs font-bold text-gray-600 mb-1">10</span>
+                <input type="number" min="0" inputmode="numeric" placeholder="0" data-plate="10" oninput="calculatePlates('calfraises', 2)" class="w-full text-center font-bold text-base bg-white border border-gray-300 rounded-lg py-1.5 outline-none focus:border-blue-500">
+              </div>
+              <div class="flex flex-col items-center bg-gray-50 border border-gray-200 rounded-xl p-2">
+                <span class="text-xs font-bold text-gray-600 mb-1">5</span>
+                <input type="number" min="0" inputmode="numeric" placeholder="0" data-plate="5" oninput="calculatePlates('calfraises', 2)" class="w-full text-center font-bold text-base bg-white border border-gray-300 rounded-lg py-1.5 outline-none focus:border-blue-500">
+              </div>
+            </div>
+            <input type="hidden" data-ex="calfraises" data-set="2" value="">
+            <div class="reps-wrap" data-reps="calfraises-2">
+              <div class="rep-circle" data-rep="10">10</div><div class="rep-circle" data-rep="11">11</div><div class="rep-circle" data-rep="12">12</div>
+              <div class="rep-circle" data-rep="13">13</div><div class="rep-circle" data-rep="14">14</div><div class="rep-circle" data-rep="15">15</div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Vertical Pulls (moved to follow Calf Raises, reps only - no lbs) -->
+      <section class="bg-white rounded-2xl shadow-sm p-6">
+        <h2 class="text-xl font-bold mb-1">Vertical Pulls</h2>
+        <p class="text-sm text-gray-600 mb-5">Pull-ups</p>
+        <div class="space-y-6">
+          <div>
+            <p class="font-medium mb-3 text-gray-700">SET 1</p>
+            <div class="reps-wrap" data-reps="pullups-1">
+              <div class="rep-circle" data-rep="4">4</div><div class="rep-circle" data-rep="5">5</div><div class="rep-circle" data-rep="6">6</div>
+              <div class="rep-circle" data-rep="7">7</div><div class="rep-circle" data-rep="8">8</div><div class="rep-circle" data-rep="9">9</div><div class="rep-circle" data-rep="10">10</div>
             </div>
           </div>
 
           <div>
             <p class="font-medium mb-3 text-gray-700">SET 2</p>
-            <div class="flex items-center gap-4 flex-wrap">
-              <input type="number" placeholder="lbs" class="w-28 px-4 py-3 border border-gray-300 rounded-xl text-center text-lg outline-none" data-ex="calfraises" data-set="2">
-              <div class="reps-wrap" data-reps="calfraises-2">
-                <div class="rep-circle" data-rep="10">10</div>
-                <div class="rep-circle" data-rep="11">11</div>
-                <div class="rep-circle" data-rep="12">12</div>
-                <div class="rep-circle" data-rep="13">13</div>
-                <div class="rep-circle" data-rep="14">14</div>
-                <div class="rep-circle" data-rep="15">15</div>
-              </div>
+            <div class="reps-wrap" data-reps="pullups-2">
+              <div class="rep-circle" data-rep="6">6</div><div class="rep-circle" data-rep="7">7</div><div class="rep-circle" data-rep="8">8</div>
+              <div class="rep-circle" data-rep="9">9</div><div class="rep-circle" data-rep="10">10</div><div class="rep-circle" data-rep="11">11</div><div class="rep-circle" data-rep="12">12</div>
             </div>
           </div>
         </div>
@@ -318,12 +382,8 @@
             <div class="flex items-center gap-4 flex-wrap">
               <input type="number" placeholder="lbs" class="w-28 px-4 py-3 border border-gray-300 rounded-xl text-center text-lg outline-none" data-ex="skullcrushers" data-set="1">
               <div class="reps-wrap" data-reps="skullcrushers-1">
-                <div class="rep-circle" data-rep="10">10</div>
-                <div class="rep-circle" data-rep="11">11</div>
-                <div class="rep-circle" data-rep="12">12</div>
-                <div class="rep-circle" data-rep="13">13</div>
-                <div class="rep-circle" data-rep="14">14</div>
-                <div class="rep-circle" data-rep="15">15</div>
+                <div class="rep-circle" data-rep="10">10</div><div class="rep-circle" data-rep="11">11</div><div class="rep-circle" data-rep="12">12</div>
+                <div class="rep-circle" data-rep="13">13</div><div class="rep-circle" data-rep="14">14</div><div class="rep-circle" data-rep="15">15</div>
               </div>
             </div>
           </div>
@@ -333,12 +393,8 @@
             <div class="flex items-center gap-4 flex-wrap">
               <input type="number" placeholder="lbs" class="w-28 px-4 py-3 border border-gray-300 rounded-xl text-center text-lg outline-none" data-ex="skullcrushers" data-set="2">
               <div class="reps-wrap" data-reps="skullcrushers-2">
-                <div class="rep-circle" data-rep="10">10</div>
-                <div class="rep-circle" data-rep="11">11</div>
-                <div class="rep-circle" data-rep="12">12</div>
-                <div class="rep-circle" data-rep="13">13</div>
-                <div class="rep-circle" data-rep="14">14</div>
-                <div class="rep-circle" data-rep="15">15</div>
+                <div class="rep-circle" data-rep="10">10</div><div class="rep-circle" data-rep="11">11</div><div class="rep-circle" data-rep="12">12</div>
+                <div class="rep-circle" data-rep="13">13</div><div class="rep-circle" data-rep="14">14</div><div class="rep-circle" data-rep="15">15</div>
               </div>
             </div>
           </div>
@@ -355,12 +411,8 @@
             <div class="flex items-center gap-4 flex-wrap">
               <input type="number" placeholder="lbs" class="w-28 px-4 py-3 border border-gray-300 rounded-xl text-center text-lg outline-none" data-ex="facepulls" data-set="1">
               <div class="reps-wrap" data-reps="facepulls-1">
-                <div class="rep-circle" data-rep="10">10</div>
-                <div class="rep-circle" data-rep="11">11</div>
-                <div class="rep-circle" data-rep="12">12</div>
-                <div class="rep-circle" data-rep="13">13</div>
-                <div class="rep-circle" data-rep="14">14</div>
-                <div class="rep-circle" data-rep="15">15</div>
+                <div class="rep-circle" data-rep="10">10</div><div class="rep-circle" data-rep="11">11</div><div class="rep-circle" data-rep="12">12</div>
+                <div class="rep-circle" data-rep="13">13</div><div class="rep-circle" data-rep="14">14</div><div class="rep-circle" data-rep="15">15</div>
               </div>
             </div>
           </div>
@@ -370,12 +422,8 @@
             <div class="flex items-center gap-4 flex-wrap">
               <input type="number" placeholder="lbs" class="w-28 px-4 py-3 border border-gray-300 rounded-xl text-center text-lg outline-none" data-ex="facepulls" data-set="2">
               <div class="reps-wrap" data-reps="facepulls-2">
-                <div class="rep-circle" data-rep="10">10</div>
-                <div class="rep-circle" data-rep="11">11</div>
-                <div class="rep-circle" data-rep="12">12</div>
-                <div class="rep-circle" data-rep="13">13</div>
-                <div class="rep-circle" data-rep="14">14</div>
-                <div class="rep-circle" data-rep="15">15</div>
+                <div class="rep-circle" data-rep="10">10</div><div class="rep-circle" data-rep="11">11</div><div class="rep-circle" data-rep="12">12</div>
+                <div class="rep-circle" data-rep="13">13</div><div class="rep-circle" data-rep="14">14</div><div class="rep-circle" data-rep="15">15</div>
               </div>
             </div>
           </div>
@@ -394,29 +442,113 @@
         <span class="bg-blue-100 text-blue-800 px-4 py-1.5 rounded-full text-sm font-bold tracking-wider">CORE</span>
       </div>
 
-      <!-- Bench Press -->
+      <!-- Horizontal Pushes (Toggle: Bench Press with Plates vs Dumbbell Press with lbs input) -->
       <section class="bg-white rounded-2xl shadow-sm p-6">
-        <h2 class="text-xl font-bold mb-1">Horizontal Pushes</h2>
-        <p class="text-sm text-gray-600 mb-5">Bench Press</p>
+        <div class="flex items-center justify-between gap-2 mb-4">
+          <h2 class="text-xl font-bold">Horizontal Pushes</h2>
+          <div class="inline-flex bg-gray-100 p-1 rounded-xl border border-gray-200" role="group" aria-label="Horizontal Push Variation">
+            <button type="button" id="bench-var-bench" onclick="setBenchVariant('Bench Press')" class="px-3 py-1.5 rounded-lg text-xs font-semibold transition-all bg-white text-blue-600 shadow-sm">
+              Bench Press
+            </button>
+            <button type="button" id="bench-var-dumbbell" onclick="setBenchVariant('Dumbbell Press')" class="px-3 py-1.5 rounded-lg text-xs font-medium transition-all text-gray-600 hover:text-gray-900">
+              Dumbbell Press
+            </button>
+          </div>
+        </div>
+        <input type="hidden" id="bench-variant-val" value="Bench Press">
+
         <div class="space-y-6">
+          <!-- SET 1 -->
           <div>
-            <p class="font-medium mb-3 text-gray-700">SET 1</p>
-            <div class="flex items-center gap-4 flex-wrap">
-              <input type="number" placeholder="lbs" class="w-28 px-4 py-3 border border-gray-300 rounded-xl text-center text-lg outline-none" data-ex="benchpress" data-set="1">
-              <div class="reps-wrap" data-reps="benchpress-1">
-                <div class="rep-circle" data-rep="4">4</div><div class="rep-circle" data-rep="5">5</div><div class="rep-circle" data-rep="6">6</div>
-                <div class="rep-circle" data-rep="7">7</div><div class="rep-circle" data-rep="8">8</div><div class="rep-circle" data-rep="9">9</div><div class="rep-circle" data-rep="10">10</div>
+            <div class="flex items-center justify-between mb-3">
+              <p class="font-medium text-gray-700">SET 1</p>
+              <div id="benchpress-1-total-badge" class="bg-blue-50 border border-blue-200 text-blue-800 px-3 py-1 rounded-lg text-sm font-bold">
+                Total: <span id="benchpress-1-total">0</span> lbs
               </div>
             </div>
-          </div>
-          <div>
-            <p class="font-medium mb-3 text-gray-700">SET 2</p>
-            <div class="flex items-center gap-4 flex-wrap">
-              <input type="number" placeholder="lbs" class="w-28 px-4 py-3 border border-gray-300 rounded-xl text-center text-lg outline-none" data-ex="benchpress" data-set="2">
-              <div class="reps-wrap" data-reps="benchpress-2">
-                <div class="rep-circle" data-rep="6">6</div><div class="rep-circle" data-rep="7">7</div><div class="rep-circle" data-rep="8">8</div>
-                <div class="rep-circle" data-rep="9">9</div><div class="rep-circle" data-rep="10">10</div><div class="rep-circle" data-rep="11">11</div><div class="rep-circle" data-rep="12">12</div>
+
+            <!-- Plate calc for Bench Press -->
+            <div id="benchpress-1-plates-wrap">
+              <div class="grid grid-cols-5 gap-2 mb-4" data-plate-calc="benchpress" data-set="1">
+                <div class="flex flex-col items-center bg-gray-50 border border-gray-200 rounded-xl p-2">
+                  <span class="text-xs font-bold text-gray-600 mb-1">45</span>
+                  <input type="number" min="0" inputmode="numeric" placeholder="0" data-plate="45" oninput="calculatePlates('benchpress', 1)" class="w-full text-center font-bold text-base bg-white border border-gray-300 rounded-lg py-1.5 outline-none focus:border-blue-500">
+                </div>
+                <div class="flex flex-col items-center bg-gray-50 border border-gray-200 rounded-xl p-2">
+                  <span class="text-xs font-bold text-gray-600 mb-1">35</span>
+                  <input type="number" min="0" inputmode="numeric" placeholder="0" data-plate="35" oninput="calculatePlates('benchpress', 1)" class="w-full text-center font-bold text-base bg-white border border-gray-300 rounded-lg py-1.5 outline-none focus:border-blue-500">
+                </div>
+                <div class="flex flex-col items-center bg-gray-50 border border-gray-200 rounded-xl p-2">
+                  <span class="text-xs font-bold text-gray-600 mb-1">25</span>
+                  <input type="number" min="0" inputmode="numeric" placeholder="0" data-plate="25" oninput="calculatePlates('benchpress', 1)" class="w-full text-center font-bold text-base bg-white border border-gray-300 rounded-lg py-1.5 outline-none focus:border-blue-500">
+                </div>
+                <div class="flex flex-col items-center bg-gray-50 border border-gray-200 rounded-xl p-2">
+                  <span class="text-xs font-bold text-gray-600 mb-1">10</span>
+                  <input type="number" min="0" inputmode="numeric" placeholder="0" data-plate="10" oninput="calculatePlates('benchpress', 1)" class="w-full text-center font-bold text-base bg-white border border-gray-300 rounded-lg py-1.5 outline-none focus:border-blue-500">
+                </div>
+                <div class="flex flex-col items-center bg-gray-50 border border-gray-200 rounded-xl p-2">
+                  <span class="text-xs font-bold text-gray-600 mb-1">5</span>
+                  <input type="number" min="0" inputmode="numeric" placeholder="0" data-plate="5" oninput="calculatePlates('benchpress', 1)" class="w-full text-center font-bold text-base bg-white border border-gray-300 rounded-lg py-1.5 outline-none focus:border-blue-500">
+                </div>
               </div>
+              <input type="hidden" data-ex="benchpress" data-set="1" value="">
+            </div>
+
+            <!-- Simple weight field for Dumbbell Press -->
+            <div id="benchpress-1-db-wrap" class="hidden mb-4">
+              <input type="number" placeholder="lbs" class="w-28 px-4 py-3 border border-gray-300 rounded-xl text-center text-lg outline-none focus:border-blue-500" data-db-ex="benchpress" data-set="1">
+            </div>
+
+            <div class="reps-wrap" data-reps="benchpress-1">
+              <div class="rep-circle" data-rep="4">4</div><div class="rep-circle" data-rep="5">5</div><div class="rep-circle" data-rep="6">6</div>
+              <div class="rep-circle" data-rep="7">7</div><div class="rep-circle" data-rep="8">8</div><div class="rep-circle" data-rep="9">9</div><div class="rep-circle" data-rep="10">10</div>
+            </div>
+          </div>
+
+          <!-- SET 2 -->
+          <div>
+            <div class="flex items-center justify-between mb-3">
+              <p class="font-medium text-gray-700">SET 2</p>
+              <div id="benchpress-2-total-badge" class="bg-blue-50 border border-blue-200 text-blue-800 px-3 py-1 rounded-lg text-sm font-bold">
+                Total: <span id="benchpress-2-total">0</span> lbs
+              </div>
+            </div>
+
+            <!-- Plate calc for Bench Press -->
+            <div id="benchpress-2-plates-wrap">
+              <div class="grid grid-cols-5 gap-2 mb-4" data-plate-calc="benchpress" data-set="2">
+                <div class="flex flex-col items-center bg-gray-50 border border-gray-200 rounded-xl p-2">
+                  <span class="text-xs font-bold text-gray-600 mb-1">45</span>
+                  <input type="number" min="0" inputmode="numeric" placeholder="0" data-plate="45" oninput="calculatePlates('benchpress', 2)" class="w-full text-center font-bold text-base bg-white border border-gray-300 rounded-lg py-1.5 outline-none focus:border-blue-500">
+                </div>
+                <div class="flex flex-col items-center bg-gray-50 border border-gray-200 rounded-xl p-2">
+                  <span class="text-xs font-bold text-gray-600 mb-1">35</span>
+                  <input type="number" min="0" inputmode="numeric" placeholder="0" data-plate="35" oninput="calculatePlates('benchpress', 2)" class="w-full text-center font-bold text-base bg-white border border-gray-300 rounded-lg py-1.5 outline-none focus:border-blue-500">
+                </div>
+                <div class="flex flex-col items-center bg-gray-50 border border-gray-200 rounded-xl p-2">
+                  <span class="text-xs font-bold text-gray-600 mb-1">25</span>
+                  <input type="number" min="0" inputmode="numeric" placeholder="0" data-plate="25" oninput="calculatePlates('benchpress', 2)" class="w-full text-center font-bold text-base bg-white border border-gray-300 rounded-lg py-1.5 outline-none focus:border-blue-500">
+                </div>
+                <div class="flex flex-col items-center bg-gray-50 border border-gray-200 rounded-xl p-2">
+                  <span class="text-xs font-bold text-gray-600 mb-1">10</span>
+                  <input type="number" min="0" inputmode="numeric" placeholder="0" data-plate="10" oninput="calculatePlates('benchpress', 2)" class="w-full text-center font-bold text-base bg-white border border-gray-300 rounded-lg py-1.5 outline-none focus:border-blue-500">
+                </div>
+                <div class="flex flex-col items-center bg-gray-50 border border-gray-200 rounded-xl p-2">
+                  <span class="text-xs font-bold text-gray-600 mb-1">5</span>
+                  <input type="number" min="0" inputmode="numeric" placeholder="0" data-plate="5" oninput="calculatePlates('benchpress', 2)" class="w-full text-center font-bold text-base bg-white border border-gray-300 rounded-lg py-1.5 outline-none focus:border-blue-500">
+                </div>
+              </div>
+              <input type="hidden" data-ex="benchpress" data-set="2" value="">
+            </div>
+
+            <!-- Simple weight field for Dumbbell Press -->
+            <div id="benchpress-2-db-wrap" class="hidden mb-4">
+              <input type="number" placeholder="lbs" class="w-28 px-4 py-3 border border-gray-300 rounded-xl text-center text-lg outline-none focus:border-blue-500" data-db-ex="benchpress" data-set="2">
+            </div>
+
+            <div class="reps-wrap" data-reps="benchpress-2">
+              <div class="rep-circle" data-rep="6">6</div><div class="rep-circle" data-rep="7">7</div><div class="rep-circle" data-rep="8">8</div>
+              <div class="rep-circle" data-rep="9">9</div><div class="rep-circle" data-rep="10">10</div><div class="rep-circle" data-rep="11">11</div><div class="rep-circle" data-rep="12">12</div>
             </div>
           </div>
         </div>
@@ -485,10 +617,21 @@
         <span class="bg-blue-100 text-blue-800 px-4 py-1.5 rounded-full text-sm font-bold tracking-wider">ISOLATION</span>
       </div>
 
-      <!-- Biceps -->
+      <!-- Biceps (Toggle: Dumbbell Curls vs Cable Curls) -->
       <section class="bg-white rounded-2xl shadow-sm p-6">
-        <h2 class="text-xl font-bold mb-1">Biceps</h2>
-        <p class="text-sm text-gray-600 mb-5">Curls</p>
+        <div class="flex items-center justify-between gap-2 mb-4">
+          <h2 class="text-xl font-bold">Biceps</h2>
+          <div class="inline-flex bg-gray-100 p-1 rounded-xl border border-gray-200" role="group" aria-label="Biceps Variation">
+            <button type="button" id="curls-var-dumbbell" onclick="setCurlVariant('Dumbbell Curls')" class="px-3 py-1.5 rounded-lg text-xs font-semibold transition-all bg-white text-blue-600 shadow-sm">
+              Dumbbell Curls
+            </button>
+            <button type="button" id="curls-var-cable" onclick="setCurlVariant('Cable Curls')" class="px-3 py-1.5 rounded-lg text-xs font-medium transition-all text-gray-600 hover:text-gray-900">
+              Cable Curls
+            </button>
+          </div>
+        </div>
+        <input type="hidden" id="curls-variant-val" value="Dumbbell Curls">
+
         <div class="space-y-6">
           <div>
             <p class="font-medium mb-3 text-gray-700">SET 1</p>
@@ -514,24 +657,36 @@
         </div>
       </section>
 
-      <!-- Abs -->
+      <!-- Abs (2 rep number fields per set: Straight Leg Lifts & Bent Leg Lifts) -->
       <section class="bg-white rounded-2xl shadow-sm p-6">
         <h2 class="text-xl font-bold mb-1">Abs</h2>
-        <p class="text-sm text-gray-600 mb-5">Hanging Leg Lifts</p>
+        <p class="text-sm text-gray-600 mb-5">Leg Lifts</p>
         <div class="space-y-6">
           <div>
             <p class="font-medium mb-3 text-gray-700">SET 1</p>
-            <div class="reps-wrap" data-reps="leglifts-1">
-              <div class="rep-circle" data-rep="10">10</div><div class="rep-circle" data-rep="11">11</div><div class="rep-circle" data-rep="12">12</div>
-              <div class="rep-circle" data-rep="13">13</div><div class="rep-circle" data-rep="14">14</div><div class="rep-circle" data-rep="15">15</div>
+            <div class="grid grid-cols-2 gap-3">
+              <div class="bg-gray-50 border border-gray-200 rounded-xl p-3">
+                <label for="leglifts-1-straight" class="block text-xs font-bold text-gray-700 mb-1.5">Straight Leg Lifts</label>
+                <input id="leglifts-1-straight" type="number" min="0" inputmode="numeric" placeholder="Reps" class="w-full px-3 py-2.5 bg-white border border-gray-300 rounded-lg text-center text-base font-semibold outline-none focus:border-blue-500">
+              </div>
+              <div class="bg-gray-50 border border-gray-200 rounded-xl p-3">
+                <label for="leglifts-1-bent" class="block text-xs font-bold text-gray-700 mb-1.5">Bent Leg Lifts</label>
+                <input id="leglifts-1-bent" type="number" min="0" inputmode="numeric" placeholder="Reps" class="w-full px-3 py-2.5 bg-white border border-gray-300 rounded-lg text-center text-base font-semibold outline-none focus:border-blue-500">
+              </div>
             </div>
           </div>
 
           <div>
             <p class="font-medium mb-3 text-gray-700">SET 2</p>
-            <div class="reps-wrap" data-reps="leglifts-2">
-              <div class="rep-circle" data-rep="10">10</div><div class="rep-circle" data-rep="11">11</div><div class="rep-circle" data-rep="12">12</div>
-              <div class="rep-circle" data-rep="13">13</div><div class="rep-circle" data-rep="14">14</div><div class="rep-circle" data-rep="15">15</div>
+            <div class="grid grid-cols-2 gap-3">
+              <div class="bg-gray-50 border border-gray-200 rounded-xl p-3">
+                <label for="leglifts-2-straight" class="block text-xs font-bold text-gray-700 mb-1.5">Straight Leg Lifts</label>
+                <input id="leglifts-2-straight" type="number" min="0" inputmode="numeric" placeholder="Reps" class="w-full px-3 py-2.5 bg-white border border-gray-300 rounded-lg text-center text-base font-semibold outline-none focus:border-blue-500">
+              </div>
+              <div class="bg-gray-50 border border-gray-200 rounded-xl p-3">
+                <label for="leglifts-2-bent" class="block text-xs font-bold text-gray-700 mb-1.5">Bent Leg Lifts</label>
+                <input id="leglifts-2-bent" type="number" min="0" inputmode="numeric" placeholder="Reps" class="w-full px-3 py-2.5 bg-white border border-gray-300 rounded-lg text-center text-base font-semibold outline-none focus:border-blue-500">
+              </div>
             </div>
           </div>
         </div>
@@ -592,50 +747,87 @@
   </div>
 
   <script>
-    // Using a v2 storage key so testing doesn't overwrite your live workoutLogFinal data
     const STORAGE_KEY = 'workoutLogV2';
     let currentDay = 'day1';
 
-    const EXERCISE_ORDER = ['squats','deadlift','pullups','curls','calfraises','skullcrushers','facepulls','benchpress','seatedpress','cablerows','leglifts','cablepulls'];
+    const EXERCISE_ORDER = [
+      'squats', 'deadlift', 'calfraises', 'pullups', 'skullcrushers', 'facepulls',
+      'benchpress', 'seatedpress', 'cablerows', 'curls', 'leglifts', 'cablepulls'
+    ];
+
     const DAY_EXERCISES = {
-      day1: ['squats', 'deadlift', 'pullups', 'calfraises', 'skullcrushers', 'facepulls'],
+      day1: ['squats', 'deadlift', 'calfraises', 'pullups', 'skullcrushers', 'facepulls'],
       day2: ['benchpress', 'seatedpress', 'cablerows', 'curls', 'leglifts', 'cablepulls']
     };
+
     const EXERCISE_NAMES = {
       squats: 'Squats',
       deadlift: 'Deadlift',
-      pullups: 'Pull-ups',
       calfraises: 'Calf Raises',
+      pullups: 'Pull-ups',
       skullcrushers: 'Tricep extensions',
       facepulls: 'Face Pulls',
       benchpress: 'Bench Press',
       seatedpress: 'Seated Dumbbell Press',
       cablerows: 'Cable Rows',
       curls: 'Curls',
-      leglifts: 'Hanging Leg Lifts',
+      leglifts: 'Abs',
       cablepulls: 'Cable Pulls'
     };
 
-    // Toggle between Leg Press and Barbell Squats
+    function applyToggleStyles(activeBtn, inactiveBtn) {
+      if (!activeBtn || !inactiveBtn) return;
+      activeBtn.className = 'px-3 py-1.5 rounded-lg text-xs font-semibold transition-all bg-white text-blue-600 shadow-sm';
+      inactiveBtn.className = 'px-3 py-1.5 rounded-lg text-xs font-medium transition-all text-gray-600 hover:text-gray-900';
+    }
+
     function setSquatVariant(variant) {
       const hiddenInput = document.getElementById('squats-variant-val');
       if (hiddenInput) hiddenInput.value = variant;
-
       const btnLeg = document.getElementById('squats-var-legpress');
       const btnBar = document.getElementById('squats-var-barbell');
-      if (!btnLeg || !btnBar) return;
-
-      const isLeg = variant === 'Leg Press';
-      btnLeg.className = isLeg
-        ? 'px-3 py-1.5 rounded-lg text-xs font-semibold transition-all bg-white text-blue-600 shadow-sm'
-        : 'px-3 py-1.5 rounded-lg text-xs font-medium transition-all text-gray-600 hover:text-gray-900';
-
-      btnBar.className = !isLeg
-        ? 'px-3 py-1.5 rounded-lg text-xs font-semibold transition-all bg-white text-blue-600 shadow-sm'
-        : 'px-3 py-1.5 rounded-lg text-xs font-medium transition-all text-gray-600 hover:text-gray-900';
+      if (variant === 'Leg Press') {
+        applyToggleStyles(btnLeg, btnBar);
+      } else {
+        applyToggleStyles(btnBar, btnLeg);
+      }
     }
 
-    // Calculate plate weight total for an exercise set
+    function setBenchVariant(variant) {
+      const hiddenInput = document.getElementById('bench-variant-val');
+      if (hiddenInput) hiddenInput.value = variant;
+      const btnBench = document.getElementById('bench-var-bench');
+      const btnDb = document.getElementById('bench-var-dumbbell');
+      const isBench = variant === 'Bench Press';
+
+      if (isBench) {
+        applyToggleStyles(btnBench, btnDb);
+      } else {
+        applyToggleStyles(btnDb, btnBench);
+      }
+
+      [1, 2].forEach(setNum => {
+        const platesWrap = document.getElementById(`benchpress-${setNum}-plates-wrap`);
+        const dbWrap = document.getElementById(`benchpress-${setNum}-db-wrap`);
+        const badge = document.getElementById(`benchpress-${setNum}-total-badge`);
+        if (platesWrap) platesWrap.classList.toggle('hidden', !isBench);
+        if (dbWrap) dbWrap.classList.toggle('hidden', isBench);
+        if (badge) badge.classList.toggle('hidden', !isBench);
+      });
+    }
+
+    function setCurlVariant(variant) {
+      const hiddenInput = document.getElementById('curls-variant-val');
+      if (hiddenInput) hiddenInput.value = variant;
+      const btnDb = document.getElementById('curls-var-dumbbell');
+      const btnCable = document.getElementById('curls-var-cable');
+      if (variant === 'Dumbbell Curls') {
+        applyToggleStyles(btnDb, btnCable);
+      } else {
+        applyToggleStyles(btnCable, btnDb);
+      }
+    }
+
     function calculatePlates(exId, setNum) {
       const container = document.querySelector(`[data-plate-calc="${exId}"][data-set="${setNum}"]`);
       if (!container) return;
@@ -650,13 +842,12 @@
       const totalEl = document.getElementById(`${exId}-${setNum}-total`);
       if (totalEl) totalEl.textContent = total;
 
-      const hiddenWeightInput = document.querySelector(`input[data-ex="${exId}"][data-set="${setNum}"]`);
+      const hiddenWeightInput = document.querySelector(`input[type="hidden"][data-ex="${exId}"][data-set="${setNum}"]`);
       if (hiddenWeightInput) {
         hiddenWeightInput.value = total > 0 ? total : '';
       }
     }
 
-    // Read plate counts as an object { 45: n, 35: n, 25: n, 10: n, 5: n }
     function getPlateCounts(exId, setNum) {
       const container = document.querySelector(`[data-plate-calc="${exId}"][data-set="${setNum}"]`);
       if (!container) return null;
@@ -668,7 +859,6 @@
       return Object.keys(plates).length ? plates : null;
     }
 
-    // Populate plate inputs from saved object
     function setPlateCounts(exId, setNum, plates) {
       const container = document.querySelector(`[data-plate-calc="${exId}"][data-set="${setNum}"]`);
       if (!container) return;
@@ -679,7 +869,7 @@
       calculatePlates(exId, setNum);
     }
 
-    // initial wiring
+    // Rep circle selection
     document.addEventListener('click', e => {
       if (e.target.classList.contains('rep-circle')) {
         const container = e.target.closest('[data-reps]');
@@ -689,7 +879,6 @@
       }
     });
 
-    // keyboard access
     document.addEventListener('keydown', e => {
       if ((e.key === 'Enter' || e.key === ' ') && document.activeElement?.classList?.contains('rep-circle')) {
         document.activeElement.click();
@@ -697,7 +886,6 @@
       }
     });
 
-    // make rep circles focusable
     function makeRepFocusable(){
       document.querySelectorAll('.rep-circle').forEach(el => el.setAttribute('tabindex','0'));
     }
@@ -726,24 +914,64 @@
       });
     }
 
-    // load last used weights / reps / plates / variants for current day tab
     function loadPreviousWeights(){
       const logs = JSON.parse(localStorage.getItem(STORAGE_KEY) || '[]');
       const last = logs.slice().reverse().find(l => l.day === currentDay);
       if (!last) return;
+
       last.data.forEach(ex => {
         if (ex.id === 'squats') {
           if (ex.variant) setSquatVariant(ex.variant);
           if (ex.set1?.plates) setPlateCounts('squats', 1, ex.set1.plates);
           if (ex.set2?.plates) setPlateCounts('squats', 2, ex.set2.plates);
-        } else {
-          const inp1 = document.querySelector(`[data-ex="${ex.id}"][data-set="1"]`);
-          const inp2 = document.querySelector(`[data-ex="${ex.id}"][data-set="2"]`);
+          if (ex.set1?.reps) selectRep('squats-1', ex.set1.reps);
+          if (ex.set2?.reps) selectRep('squats-2', ex.set2.reps);
+        } else if (ex.id === 'deadlift' || ex.id === 'calfraises') {
+          if (ex.set1?.plates) setPlateCounts(ex.id, 1, ex.set1.plates);
+          if (ex.set2?.plates) setPlateCounts(ex.id, 2, ex.set2.plates);
+          if (ex.set1?.reps) selectRep(`${ex.id}-1`, ex.set1.reps);
+          if (ex.set2?.reps) selectRep(`${ex.id}-2`, ex.set2.reps);
+        } else if (ex.id === 'pullups') {
+          if (ex.set1?.reps) selectRep('pullups-1', ex.set1.reps);
+          if (ex.set2?.reps) selectRep('pullups-2', ex.set2.reps);
+        } else if (ex.id === 'benchpress') {
+          if (ex.variant) setBenchVariant(ex.variant);
+          if (ex.variant === 'Dumbbell Press') {
+            const db1 = document.querySelector('[data-db-ex="benchpress"][data-set="1"]');
+            const db2 = document.querySelector('[data-db-ex="benchpress"][data-set="2"]');
+            if (db1 && ex.set1?.weight) db1.value = ex.set1.weight;
+            if (db2 && ex.set2?.weight) db2.value = ex.set2.weight;
+          } else {
+            if (ex.set1?.plates) setPlateCounts('benchpress', 1, ex.set1.plates);
+            if (ex.set2?.plates) setPlateCounts('benchpress', 2, ex.set2.plates);
+          }
+          if (ex.set1?.reps) selectRep('benchpress-1', ex.set1.reps);
+          if (ex.set2?.reps) selectRep('benchpress-2', ex.set2.reps);
+        } else if (ex.id === 'curls') {
+          if (ex.variant) setCurlVariant(ex.variant);
+          const inp1 = document.querySelector('[data-ex="curls"][data-set="1"]');
+          const inp2 = document.querySelector('[data-ex="curls"][data-set="2"]');
           if (inp1 && ex.set1?.weight) inp1.value = ex.set1.weight;
           if (inp2 && ex.set2?.weight) inp2.value = ex.set2.weight;
+          if (ex.set1?.reps) selectRep('curls-1', ex.set1.reps);
+          if (ex.set2?.reps) selectRep('curls-2', ex.set2.reps);
+        } else if (ex.id === 'leglifts') {
+          const s1Straight = document.getElementById('leglifts-1-straight');
+          const s1Bent = document.getElementById('leglifts-1-bent');
+          const s2Straight = document.getElementById('leglifts-2-straight');
+          const s2Bent = document.getElementById('leglifts-2-bent');
+          if (s1Straight && ex.set1?.straight) s1Straight.value = ex.set1.straight;
+          if (s1Bent && ex.set1?.bent) s1Bent.value = ex.set1.bent;
+          if (s2Straight && ex.set2?.straight) s2Straight.value = ex.set2.straight;
+          if (s2Bent && ex.set2?.bent) s2Bent.value = ex.set2.bent;
+        } else {
+          const inp1 = document.querySelector(`input:not([type="hidden"])[data-ex="${ex.id}"][data-set="1"]`);
+          const inp2 = document.querySelector(`input:not([type="hidden"])[data-ex="${ex.id}"][data-set="2"]`);
+          if (inp1 && ex.set1?.weight) inp1.value = ex.set1.weight;
+          if (inp2 && ex.set2?.weight) inp2.value = ex.set2.weight;
+          if (ex.set1?.reps) selectRep(`${ex.id}-1`, ex.set1.reps);
+          if (ex.set2?.reps) selectRep(`${ex.id}-2`, ex.set2.reps);
         }
-        if (ex.set1?.reps) selectRep(`${ex.id}-1`, ex.set1.reps);
-        if (ex.set2?.reps) selectRep(`${ex.id}-2`, ex.set2.reps);
       });
     }
 
@@ -776,7 +1004,7 @@
       }
     }
 
-    // Save current workout into localStorage
+    // Save ONLY the currently active workout day into localStorage
     function completeWorkout(){
       const activeIds = DAY_EXERCISES[currentDay] || [];
       const data = [];
@@ -784,33 +1012,140 @@
       EXERCISE_ORDER.forEach(id => {
         if (!activeIds.includes(id)) return;
 
-        const w1 = document.querySelector(`[data-ex="${id}"][data-set="1"]`)?.value.trim() || null;
-        const w2 = document.querySelector(`[data-ex="${id}"][data-set="2"]`)?.value.trim() || null;
+        if (id === 'squats') {
+          const variant = document.getElementById('squats-variant-val')?.value || 'Leg Press';
+          const w1 = document.querySelector('input[type="hidden"][data-ex="squats"][data-set="1"]')?.value.trim() || null;
+          const w2 = document.querySelector('input[type="hidden"][data-ex="squats"][data-set="2"]')?.value.trim() || null;
+          const r1 = document.querySelector('[data-reps="squats-1"] .rep-circle.selected')?.dataset.rep || null;
+          const r2 = document.querySelector('[data-reps="squats-2"] .rep-circle.selected')?.dataset.rep || null;
+          const p1 = getPlateCounts('squats', 1);
+          const p2 = getPlateCounts('squats', 2);
+
+          if (w1 || r1 || w2 || r2) {
+            data.push({
+              id,
+              name: `Squats (${variant})`,
+              variant,
+              set1: { weight: w1, reps: r1, plates: p1 },
+              set2: { weight: w2, reps: r2, plates: p2 }
+            });
+          }
+          return;
+        }
+
+        if (id === 'deadlift' || id === 'calfraises') {
+          const w1 = document.querySelector(`input[type="hidden"][data-ex="${id}"][data-set="1"]`)?.value.trim() || null;
+          const w2 = document.querySelector(`input[type="hidden"][data-ex="${id}"][data-set="2"]`)?.value.trim() || null;
+          const r1 = document.querySelector(`[data-reps="${id}-1"] .rep-circle.selected`)?.dataset.rep || null;
+          const r2 = document.querySelector(`[data-reps="${id}-2"] .rep-circle.selected`)?.dataset.rep || null;
+          const p1 = getPlateCounts(id, 1);
+          const p2 = getPlateCounts(id, 2);
+
+          if (w1 || r1 || w2 || r2) {
+            data.push({
+              id,
+              name: EXERCISE_NAMES[id],
+              set1: { weight: w1, reps: r1, plates: p1 },
+              set2: { weight: w2, reps: r2, plates: p2 }
+            });
+          }
+          return;
+        }
+
+        if (id === 'pullups') {
+          const r1 = document.querySelector('[data-reps="pullups-1"] .rep-circle.selected')?.dataset.rep || null;
+          const r2 = document.querySelector('[data-reps="pullups-2"] .rep-circle.selected')?.dataset.rep || null;
+
+          if (r1 || r2) {
+            data.push({
+              id,
+              name: 'Pull-ups',
+              repsOnly: true,
+              set1: { weight: null, reps: r1 },
+              set2: { weight: null, reps: r2 }
+            });
+          }
+          return;
+        }
+
+        if (id === 'benchpress') {
+          const variant = document.getElementById('bench-variant-val')?.value || 'Bench Press';
+          const isDb = variant === 'Dumbbell Press';
+          const w1 = isDb
+            ? (document.querySelector('[data-db-ex="benchpress"][data-set="1"]')?.value.trim() || null)
+            : (document.querySelector('input[type="hidden"][data-ex="benchpress"][data-set="1"]')?.value.trim() || null);
+          const w2 = isDb
+            ? (document.querySelector('[data-db-ex="benchpress"][data-set="2"]')?.value.trim() || null)
+            : (document.querySelector('input[type="hidden"][data-ex="benchpress"][data-set="2"]')?.value.trim() || null);
+          const r1 = document.querySelector('[data-reps="benchpress-1"] .rep-circle.selected')?.dataset.rep || null;
+          const r2 = document.querySelector('[data-reps="benchpress-2"] .rep-circle.selected')?.dataset.rep || null;
+
+          if (w1 || r1 || w2 || r2) {
+            data.push({
+              id,
+              name: variant,
+              variant,
+              set1: { weight: w1, reps: r1, plates: isDb ? null : getPlateCounts('benchpress', 1) },
+              set2: { weight: w2, reps: r2, plates: isDb ? null : getPlateCounts('benchpress', 2) }
+            });
+          }
+          return;
+        }
+
+        if (id === 'curls') {
+          const variant = document.getElementById('curls-variant-val')?.value || 'Dumbbell Curls';
+          const w1 = document.querySelector('[data-ex="curls"][data-set="1"]')?.value.trim() || null;
+          const w2 = document.querySelector('[data-ex="curls"][data-set="2"]')?.value.trim() || null;
+          const r1 = document.querySelector('[data-reps="curls-1"] .rep-circle.selected')?.dataset.rep || null;
+          const r2 = document.querySelector('[data-reps="curls-2"] .rep-circle.selected')?.dataset.rep || null;
+
+          if (w1 || r1 || w2 || r2) {
+            data.push({
+              id,
+              name: variant,
+              variant,
+              set1: { weight: w1, reps: r1 },
+              set2: { weight: w2, reps: r2 }
+            });
+          }
+          return;
+        }
+
+        if (id === 'leglifts') {
+          const s1Straight = document.getElementById('leglifts-1-straight')?.value.trim() || null;
+          const s1Bent = document.getElementById('leglifts-1-bent')?.value.trim() || null;
+          const s2Straight = document.getElementById('leglifts-2-straight')?.value.trim() || null;
+          const s2Bent = document.getElementById('leglifts-2-bent')?.value.trim() || null;
+
+          if (s1Straight || s1Bent || s2Straight || s2Bent) {
+            data.push({
+              id,
+              name: 'Abs',
+              isLegLifts: true,
+              set1: { straight: s1Straight, bent: s1Bent },
+              set2: { straight: s2Straight, bent: s2Bent }
+            });
+          }
+          return;
+        }
+
+        const w1 = document.querySelector(`input:not([type="hidden"])[data-ex="${id}"][data-set="1"]`)?.value.trim() || null;
+        const w2 = document.querySelector(`input:not([type="hidden"])[data-ex="${id}"][data-set="2"]`)?.value.trim() || null;
         const r1 = document.querySelector(`[data-reps="${id}-1"] .rep-circle.selected`)?.dataset.rep || null;
         const r2 = document.querySelector(`[data-reps="${id}-2"] .rep-circle.selected`)?.dataset.rep || null;
 
-        const entry = {
-          id,
-          name: EXERCISE_NAMES[id] || id,
-          set1: { weight: w1, reps: r1 },
-          set2: { weight: w2, reps: r2 }
-        };
-
-        if (id === 'squats') {
-          const variant = document.getElementById('squats-variant-val')?.value || 'Leg Press';
-          entry.variant = variant;
-          entry.name = `Squats (${variant})`;
-          entry.set1.plates = getPlateCounts('squats', 1);
-          entry.set2.plates = getPlateCounts('squats', 2);
-        }
-
         if (w1 || r1 || w2 || r2) {
-          data.push(entry);
+          data.push({
+            id,
+            name: EXERCISE_NAMES[id] || id,
+            set1: { weight: w1, reps: r1 },
+            set2: { weight: w2, reps: r2 }
+          });
         }
       });
 
       if (!data.length) {
-        alert('Log at least one set before completing your workout.');
+        alert(`Log at least one set for ${currentDay === 'day1' ? 'Day 1' : 'Day 2'} before completing your workout.`);
         return;
       }
 
@@ -825,7 +1160,25 @@
       setTab('history');
     }
 
-    // Render saved workouts in History tab
+    function formatSetSummary(ex, setObj) {
+      if (!setObj) return '—';
+
+      if (ex.isLegLifts) {
+        const parts = [];
+        if (setObj.straight) parts.push(`Straight: ${setObj.straight}`);
+        if (setObj.bent) parts.push(`Bent: ${setObj.bent}`);
+        return parts.length ? parts.join(', ') : '—';
+      }
+
+      if (ex.repsOnly) {
+        return setObj.reps ? `${setObj.reps} reps` : '—';
+      }
+
+      if (!setObj.weight && !setObj.reps) return '—';
+      const weightLabel = setObj.weight ? `${setObj.weight} lbs` : 'BW';
+      return setObj.reps ? `${weightLabel} × ${setObj.reps}` : weightLabel;
+    }
+
     function renderHistory(){
       const container = document.getElementById('history-list');
       if (!container) return;
@@ -842,12 +1195,8 @@
         const dayLabel = log.day === 'day1' ? 'Day 1' : 'Day 2';
 
         const rows = (log.data || []).map(ex => {
-          const s1 = ex.set1 && (ex.set1.weight || ex.set1.reps)
-            ? `${ex.set1.weight ? ex.set1.weight + ' lbs' : 'BW'} × ${ex.set1.reps || '-'}`
-            : '—';
-          const s2 = ex.set2 && (ex.set2.weight || ex.set2.reps)
-            ? `${ex.set2.weight ? ex.set2.weight + ' lbs' : 'BW'} × ${ex.set2.reps || '-'}`
-            : '—';
+          const s1 = formatSetSummary(ex, ex.set1);
+          const s2 = formatSetSummary(ex, ex.set2);
 
           return `
             <div class="exercise-row">
