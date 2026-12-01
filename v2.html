@@ -63,6 +63,16 @@
     .exercise-name { font-weight:600; }
     .set-meta { color:#6b7280; font-size:13px; }
     .small-pill { background:#f8fafc; color:#374151; padding:6px 8px; border-radius:8px; font-size:13px; }
+
+    /* Remove number input spinners on plate inputs for cleaner mobile look */
+    input[type=number]::-webkit-inner-spin-button,
+    input[type=number]::-webkit-outer-spin-button {
+      -webkit-appearance: none;
+      margin: 0;
+    }
+    input[type=number] {
+      -moz-appearance: textfield;
+    }
   </style>
 </head>
 <body class="min-h-screen bg-gray-50">
@@ -91,38 +101,108 @@
 
       <!-- Squats -->
       <section class="bg-white rounded-2xl shadow-sm p-6">
-        <h2 class="text-xl font-bold mb-1">Squats</h2>
-        <p class="text-sm text-gray-600 mb-5">Leg Press</p>
+        <div class="flex items-center justify-between gap-2 mb-4">
+          <h2 class="text-xl font-bold">Squats</h2>
+          <!-- Variant Toggle -->
+          <div class="inline-flex bg-gray-100 p-1 rounded-xl border border-gray-200" role="group" aria-label="Squat Variation">
+            <button type="button" id="squats-var-legpress" onclick="setSquatVariant('Leg Press')" class="px-3 py-1.5 rounded-lg text-xs font-semibold transition-all bg-white text-blue-600 shadow-sm">
+              Leg Press
+            </button>
+            <button type="button" id="squats-var-barbell" onclick="setSquatVariant('Barbell Squats')" class="px-3 py-1.5 rounded-lg text-xs font-medium transition-all text-gray-600 hover:text-gray-900">
+              Barbell Squats
+            </button>
+          </div>
+        </div>
+        <input type="hidden" id="squats-variant-val" value="Leg Press">
+
         <div class="space-y-6">
+          <!-- SET 1 with Plate Calculator -->
           <div>
-            <p class="font-medium mb-3 text-gray-700">SET 1</p>
-            <div class="flex items-center gap-4 flex-wrap">
-              <input type="number" placeholder="lbs" class="w-28 px-4 py-3 border border-gray-300 rounded-xl text-center text-lg outline-none" data-ex="squats" data-set="1">
-              <div class="reps-wrap" data-reps="squats-1">
-                <div class="rep-circle" data-rep="4">4</div>
-                <div class="rep-circle" data-rep="5">5</div>
-                <div class="rep-circle" data-rep="6">6</div>
-                <div class="rep-circle" data-rep="7">7</div>
-                <div class="rep-circle" data-rep="8">8</div>
-                <div class="rep-circle" data-rep="9">9</div>
-                <div class="rep-circle" data-rep="10">10</div>
+            <div class="flex items-center justify-between mb-3">
+              <p class="font-medium text-gray-700">SET 1</p>
+              <div class="bg-blue-50 border border-blue-200 text-blue-800 px-3 py-1 rounded-lg text-sm font-bold">
+                Total: <span id="squats-1-total">0</span> lbs
               </div>
+            </div>
+
+            <!-- Plate Inputs: 45, 35, 25, 10, 5 -->
+            <div class="grid grid-cols-5 gap-2 mb-4" data-plate-calc="squats" data-set="1">
+              <div class="flex flex-col items-center bg-gray-50 border border-gray-200 rounded-xl p-2">
+                <span class="text-xs font-bold text-gray-600 mb-1">45</span>
+                <input type="number" min="0" inputmode="numeric" placeholder="0" data-plate="45" oninput="calculatePlates('squats', 1)" class="w-full text-center font-bold text-base bg-white border border-gray-300 rounded-lg py-1.5 outline-none focus:border-blue-500">
+              </div>
+              <div class="flex flex-col items-center bg-gray-50 border border-gray-200 rounded-xl p-2">
+                <span class="text-xs font-bold text-gray-600 mb-1">35</span>
+                <input type="number" min="0" inputmode="numeric" placeholder="0" data-plate="35" oninput="calculatePlates('squats', 1)" class="w-full text-center font-bold text-base bg-white border border-gray-300 rounded-lg py-1.5 outline-none focus:border-blue-500">
+              </div>
+              <div class="flex flex-col items-center bg-gray-50 border border-gray-200 rounded-xl p-2">
+                <span class="text-xs font-bold text-gray-600 mb-1">25</span>
+                <input type="number" min="0" inputmode="numeric" placeholder="0" data-plate="25" oninput="calculatePlates('squats', 1)" class="w-full text-center font-bold text-base bg-white border border-gray-300 rounded-lg py-1.5 outline-none focus:border-blue-500">
+              </div>
+              <div class="flex flex-col items-center bg-gray-50 border border-gray-200 rounded-xl p-2">
+                <span class="text-xs font-bold text-gray-600 mb-1">10</span>
+                <input type="number" min="0" inputmode="numeric" placeholder="0" data-plate="10" oninput="calculatePlates('squats', 1)" class="w-full text-center font-bold text-base bg-white border border-gray-300 rounded-lg py-1.5 outline-none focus:border-blue-500">
+              </div>
+              <div class="flex flex-col items-center bg-gray-50 border border-gray-200 rounded-xl p-2">
+                <span class="text-xs font-bold text-gray-600 mb-1">5</span>
+                <input type="number" min="0" inputmode="numeric" placeholder="0" data-plate="5" oninput="calculatePlates('squats', 1)" class="w-full text-center font-bold text-base bg-white border border-gray-300 rounded-lg py-1.5 outline-none focus:border-blue-500">
+              </div>
+            </div>
+            <input type="hidden" data-ex="squats" data-set="1" value="">
+
+            <div class="reps-wrap" data-reps="squats-1">
+              <div class="rep-circle" data-rep="4">4</div>
+              <div class="rep-circle" data-rep="5">5</div>
+              <div class="rep-circle" data-rep="6">6</div>
+              <div class="rep-circle" data-rep="7">7</div>
+              <div class="rep-circle" data-rep="8">8</div>
+              <div class="rep-circle" data-rep="9">9</div>
+              <div class="rep-circle" data-rep="10">10</div>
             </div>
           </div>
 
+          <!-- SET 2 with Plate Calculator -->
           <div>
-            <p class="font-medium mb-3 text-gray-700">SET 2</p>
-            <div class="flex items-center gap-4 flex-wrap">
-              <input type="number" placeholder="lbs" class="w-28 px-4 py-3 border border-gray-300 rounded-xl text-center text-lg outline-none" data-ex="squats" data-set="2">
-              <div class="reps-wrap" data-reps="squats-2">
-                <div class="rep-circle" data-rep="6">6</div>
-                <div class="rep-circle" data-rep="7">7</div>
-                <div class="rep-circle" data-rep="8">8</div>
-                <div class="rep-circle" data-rep="9">9</div>
-                <div class="rep-circle" data-rep="10">10</div>
-                <div class="rep-circle" data-rep="11">11</div>
-                <div class="rep-circle" data-rep="12">12</div>
+            <div class="flex items-center justify-between mb-3">
+              <p class="font-medium text-gray-700">SET 2</p>
+              <div class="bg-blue-50 border border-blue-200 text-blue-800 px-3 py-1 rounded-lg text-sm font-bold">
+                Total: <span id="squats-2-total">0</span> lbs
               </div>
+            </div>
+
+            <!-- Plate Inputs: 45, 35, 25, 10, 5 -->
+            <div class="grid grid-cols-5 gap-2 mb-4" data-plate-calc="squats" data-set="2">
+              <div class="flex flex-col items-center bg-gray-50 border border-gray-200 rounded-xl p-2">
+                <span class="text-xs font-bold text-gray-600 mb-1">45</span>
+                <input type="number" min="0" inputmode="numeric" placeholder="0" data-plate="45" oninput="calculatePlates('squats', 2)" class="w-full text-center font-bold text-base bg-white border border-gray-300 rounded-lg py-1.5 outline-none focus:border-blue-500">
+              </div>
+              <div class="flex flex-col items-center bg-gray-50 border border-gray-200 rounded-xl p-2">
+                <span class="text-xs font-bold text-gray-600 mb-1">35</span>
+                <input type="number" min="0" inputmode="numeric" placeholder="0" data-plate="35" oninput="calculatePlates('squats', 2)" class="w-full text-center font-bold text-base bg-white border border-gray-300 rounded-lg py-1.5 outline-none focus:border-blue-500">
+              </div>
+              <div class="flex flex-col items-center bg-gray-50 border border-gray-200 rounded-xl p-2">
+                <span class="text-xs font-bold text-gray-600 mb-1">25</span>
+                <input type="number" min="0" inputmode="numeric" placeholder="0" data-plate="25" oninput="calculatePlates('squats', 2)" class="w-full text-center font-bold text-base bg-white border border-gray-300 rounded-lg py-1.5 outline-none focus:border-blue-500">
+              </div>
+              <div class="flex flex-col items-center bg-gray-50 border border-gray-200 rounded-xl p-2">
+                <span class="text-xs font-bold text-gray-600 mb-1">10</span>
+                <input type="number" min="0" inputmode="numeric" placeholder="0" data-plate="10" oninput="calculatePlates('squats', 2)" class="w-full text-center font-bold text-base bg-white border border-gray-300 rounded-lg py-1.5 outline-none focus:border-blue-500">
+              </div>
+              <div class="flex flex-col items-center bg-gray-50 border border-gray-200 rounded-xl p-2">
+                <span class="text-xs font-bold text-gray-600 mb-1">5</span>
+                <input type="number" min="0" inputmode="numeric" placeholder="0" data-plate="5" oninput="calculatePlates('squats', 2)" class="w-full text-center font-bold text-base bg-white border border-gray-300 rounded-lg py-1.5 outline-none focus:border-blue-500">
+              </div>
+            </div>
+            <input type="hidden" data-ex="squats" data-set="2" value="">
+
+            <div class="reps-wrap" data-reps="squats-2">
+              <div class="rep-circle" data-rep="6">6</div>
+              <div class="rep-circle" data-rep="7">7</div>
+              <div class="rep-circle" data-rep="8">8</div>
+              <div class="rep-circle" data-rep="9">9</div>
+              <div class="rep-circle" data-rep="10">10</div>
+              <div class="rep-circle" data-rep="11">11</div>
+              <div class="rep-circle" data-rep="12">12</div>
             </div>
           </div>
         </div>
@@ -191,7 +271,7 @@
         <span class="bg-blue-100 text-blue-800 px-4 py-1.5 rounded-full text-sm font-bold tracking-wider">ISOLATION</span>
       </div>
 
-      <!-- Calves (moved to be first isolation) -->
+      <!-- Calves -->
       <section class="bg-white rounded-2xl shadow-sm p-6">
         <h2 class="text-xl font-bold mb-1">Calves</h2>
         <p class="text-sm text-gray-600 mb-5">Calf Raises</p>
@@ -228,7 +308,7 @@
         </div>
       </section>
 
-      <!-- Tricep extensions (renamed from Skull-crushers) -->
+      <!-- Tricep extensions -->
       <section class="bg-white rounded-2xl shadow-sm p-6">
         <h2 class="text-xl font-bold mb-1">Tricep extensions</h2>
         <p class="text-sm text-gray-600 mb-5">Tricep extensions</p>
@@ -265,7 +345,7 @@
         </div>
       </section>
 
-      <!-- Face Pulls (NEW/kept) -->
+      <!-- Face Pulls -->
       <section class="bg-white rounded-2xl shadow-sm p-6">
         <h2 class="text-xl font-bold mb-1">Face Pulls</h2>
         <p class="text-sm text-gray-600 mb-5">Face Pulls</p>
@@ -400,12 +480,12 @@
         </div>
       </section>
 
-      <!-- ISOLATION header before Abs -->
+      <!-- ISOLATION header -->
       <div class="text-center mb-6">
         <span class="bg-blue-100 text-blue-800 px-4 py-1.5 rounded-full text-sm font-bold tracking-wider">ISOLATION</span>
       </div>
 
-      <!-- Biceps (moved to Day 2 earlier) -->
+      <!-- Biceps -->
       <section class="bg-white rounded-2xl shadow-sm p-6">
         <h2 class="text-xl font-bold mb-1">Biceps</h2>
         <p class="text-sm text-gray-600 mb-5">Curls</p>
@@ -512,12 +592,92 @@
   </div>
 
   <script>
-    const STORAGE_KEY = 'workoutLogFinal';
+    // Using a v2 storage key so testing doesn't overwrite your live workoutLogFinal data
+    const STORAGE_KEY = 'workoutLogV2';
     let currentDay = 'day1';
 
-    // exercise order used throughout the app (keeps UI deterministic)
-    // moved calfraises before skullcrushers so history ordering matches UI (calves first isolation)
     const EXERCISE_ORDER = ['squats','deadlift','pullups','curls','calfraises','skullcrushers','facepulls','benchpress','seatedpress','cablerows','leglifts','cablepulls'];
+    const DAY_EXERCISES = {
+      day1: ['squats', 'deadlift', 'pullups', 'calfraises', 'skullcrushers', 'facepulls'],
+      day2: ['benchpress', 'seatedpress', 'cablerows', 'curls', 'leglifts', 'cablepulls']
+    };
+    const EXERCISE_NAMES = {
+      squats: 'Squats',
+      deadlift: 'Deadlift',
+      pullups: 'Pull-ups',
+      calfraises: 'Calf Raises',
+      skullcrushers: 'Tricep extensions',
+      facepulls: 'Face Pulls',
+      benchpress: 'Bench Press',
+      seatedpress: 'Seated Dumbbell Press',
+      cablerows: 'Cable Rows',
+      curls: 'Curls',
+      leglifts: 'Hanging Leg Lifts',
+      cablepulls: 'Cable Pulls'
+    };
+
+    // Toggle between Leg Press and Barbell Squats
+    function setSquatVariant(variant) {
+      const hiddenInput = document.getElementById('squats-variant-val');
+      if (hiddenInput) hiddenInput.value = variant;
+
+      const btnLeg = document.getElementById('squats-var-legpress');
+      const btnBar = document.getElementById('squats-var-barbell');
+      if (!btnLeg || !btnBar) return;
+
+      const isLeg = variant === 'Leg Press';
+      btnLeg.className = isLeg
+        ? 'px-3 py-1.5 rounded-lg text-xs font-semibold transition-all bg-white text-blue-600 shadow-sm'
+        : 'px-3 py-1.5 rounded-lg text-xs font-medium transition-all text-gray-600 hover:text-gray-900';
+
+      btnBar.className = !isLeg
+        ? 'px-3 py-1.5 rounded-lg text-xs font-semibold transition-all bg-white text-blue-600 shadow-sm'
+        : 'px-3 py-1.5 rounded-lg text-xs font-medium transition-all text-gray-600 hover:text-gray-900';
+    }
+
+    // Calculate plate weight total for an exercise set
+    function calculatePlates(exId, setNum) {
+      const container = document.querySelector(`[data-plate-calc="${exId}"][data-set="${setNum}"]`);
+      if (!container) return;
+
+      let total = 0;
+      container.querySelectorAll('input[data-plate]').forEach(inp => {
+        const plateWeight = Number(inp.dataset.plate) || 0;
+        const count = Math.max(0, Number(inp.value) || 0);
+        total += plateWeight * count;
+      });
+
+      const totalEl = document.getElementById(`${exId}-${setNum}-total`);
+      if (totalEl) totalEl.textContent = total;
+
+      const hiddenWeightInput = document.querySelector(`input[data-ex="${exId}"][data-set="${setNum}"]`);
+      if (hiddenWeightInput) {
+        hiddenWeightInput.value = total > 0 ? total : '';
+      }
+    }
+
+    // Read plate counts as an object { 45: n, 35: n, 25: n, 10: n, 5: n }
+    function getPlateCounts(exId, setNum) {
+      const container = document.querySelector(`[data-plate-calc="${exId}"][data-set="${setNum}"]`);
+      if (!container) return null;
+      const plates = {};
+      container.querySelectorAll('input[data-plate]').forEach(inp => {
+        const val = Number(inp.value);
+        if (val > 0) plates[inp.dataset.plate] = val;
+      });
+      return Object.keys(plates).length ? plates : null;
+    }
+
+    // Populate plate inputs from saved object
+    function setPlateCounts(exId, setNum, plates) {
+      const container = document.querySelector(`[data-plate-calc="${exId}"][data-set="${setNum}"]`);
+      if (!container) return;
+      container.querySelectorAll('input[data-plate]').forEach(inp => {
+        const p = inp.dataset.plate;
+        inp.value = plates && plates[p] ? plates[p] : '';
+      });
+      calculatePlates(exId, setNum);
+    }
 
     // initial wiring
     document.addEventListener('click', e => {
@@ -542,9 +702,6 @@
       document.querySelectorAll('.rep-circle').forEach(el => el.setAttribute('tabindex','0'));
     }
 
-    // mark recommended reps:
-    // - core/main: set1 = 6..8, set2 = 8..10
-    // - isolation exercises: both sets recommended 10..15
     const ISOLATION_EXS = new Set(['curls','skullcrushers','calfraises','leglifts','cablepulls','facepulls']);
 
     function markRecommendedReps(){
@@ -552,7 +709,6 @@
         const id = container.dataset.reps || '';
         const isSet1 = id.endsWith('-1');
         const isSet2 = id.endsWith('-2');
-        // derive base exercise id (e.g. "curls" from "curls-1")
         const baseId = id.replace(/-(1|2)$/, '');
         const isIso = ISOLATION_EXS.has(baseId);
 
@@ -560,7 +716,6 @@
           el.classList.remove('recommended');
           const r = Number(el.dataset.rep);
           if (isIso) {
-            // isolation: both sets recommend 10..15
             if (r >= 10 && r <= 15) el.classList.add('recommended');
           } else {
             if (isSet1 && r >= 6 && r <= 8) el.classList.add('recommended');
@@ -571,14 +726,22 @@
       });
     }
 
-    // load last used weights / reps for current day tab
+    // load last used weights / reps / plates / variants for current day tab
     function loadPreviousWeights(){
       const logs = JSON.parse(localStorage.getItem(STORAGE_KEY) || '[]');
       const last = logs.slice().reverse().find(l => l.day === currentDay);
       if (!last) return;
       last.data.forEach(ex => {
-        if (ex.set1?.weight) document.querySelector(`[data-ex="${ex.id}"][data-set="1"]`)?.setAttribute('value', ex.set1.weight);
-        if (ex.set2?.weight) document.querySelector(`[data-ex="${ex.id}"][data-set="2"]`)?.setAttribute('value', ex.set2.weight);
+        if (ex.id === 'squats') {
+          if (ex.variant) setSquatVariant(ex.variant);
+          if (ex.set1?.plates) setPlateCounts('squats', 1, ex.set1.plates);
+          if (ex.set2?.plates) setPlateCounts('squats', 2, ex.set2.plates);
+        } else {
+          const inp1 = document.querySelector(`[data-ex="${ex.id}"][data-set="1"]`);
+          const inp2 = document.querySelector(`[data-ex="${ex.id}"][data-set="2"]`);
+          if (inp1 && ex.set1?.weight) inp1.value = ex.set1.weight;
+          if (inp2 && ex.set2?.weight) inp2.value = ex.set2.weight;
+        }
         if (ex.set1?.reps) selectRep(`${ex.id}-1`, ex.set1.reps);
         if (ex.set2?.reps) selectRep(`${ex.id}-2`, ex.set2.reps);
       });
@@ -615,182 +778,119 @@
 
     // Save current workout into localStorage
     function completeWorkout(){
+      const activeIds = DAY_EXERCISES[currentDay] || [];
       const data = [];
+
       EXERCISE_ORDER.forEach(id => {
+        if (!activeIds.includes(id)) return;
+
         const w1 = document.querySelector(`[data-ex="${id}"][data-set="1"]`)?.value.trim() || null;
         const w2 = document.querySelector(`[data-ex="${id}"][data-set="2"]`)?.value.trim() || null;
-        const r1 = document.querySelector(`[data-reps="${id}-1"] .selected`)?.dataset.rep || null;
-        const r2 = document.querySelector(`[data-reps="${id}-2"] .selected`)?.dataset.rep || null;
-        if (w1 || w2 || r1 || r2) data.push({id, set1:{weight:w1,reps:r1}, set2:{weight:w2,reps:r2}});
+        const r1 = document.querySelector(`[data-reps="${id}-1"] .rep-circle.selected`)?.dataset.rep || null;
+        const r2 = document.querySelector(`[data-reps="${id}-2"] .rep-circle.selected`)?.dataset.rep || null;
+
+        const entry = {
+          id,
+          name: EXERCISE_NAMES[id] || id,
+          set1: { weight: w1, reps: r1 },
+          set2: { weight: w2, reps: r2 }
+        };
+
+        if (id === 'squats') {
+          const variant = document.getElementById('squats-variant-val')?.value || 'Leg Press';
+          entry.variant = variant;
+          entry.name = `Squats (${variant})`;
+          entry.set1.plates = getPlateCounts('squats', 1);
+          entry.set2.plates = getPlateCounts('squats', 2);
+        }
+
+        if (w1 || r1 || w2 || r2) {
+          data.push(entry);
+        }
       });
 
-      if (data.length === 0) { alert("Add at least one set!"); return; }
-
-      const logs = JSON.parse(localStorage.getItem(STORAGE_KEY) || '[]');
-      logs.push({day: currentDay, date: new Date().toISOString(), data});
-      localStorage.setItem(STORAGE_KEY, JSON.stringify(logs));
-
-      // feedback & reset
-      alert("Workout saved!");
-      document.querySelectorAll('input[type=number]').forEach(i => i.value = '');
-      document.querySelectorAll('.rep-circle').forEach(c => c.classList.remove('selected'));
-      setTab('history');
-    }
-
-    // --- History rendering: collapsible daily summary of exercises with weight & reps ---
-    function renderHistory(){
-      const stored = JSON.parse(localStorage.getItem(STORAGE_KEY) || '[]');
-      const list = document.getElementById('history-list');
-      list.innerHTML = '';
-
-      if (!stored.length) {
-        list.innerHTML = '<p class="text-center text-gray-500 py-10">No workouts yet</p>';
+      if (!data.length) {
+        alert('Log at least one set before completing your workout.');
         return;
       }
 
-      // Group logs by day (date-only in user's locale)
-      // We'll operate in reverse chronological order (newest first)
-      const byDate = {};
-      stored.slice().reverse().forEach(entry => {
-        // group key: ISO date (yyyy-mm-dd) based on local date-time of entry
-        const d = new Date(entry.date);
-        // use local date string (so user's locale groups sensibly)
-        const key = d.toLocaleDateString();
-        if (!byDate[key]) byDate[key] = [];
-        byDate[key].push(entry);
+      const logs = JSON.parse(localStorage.getItem(STORAGE_KEY) || '[]');
+      logs.push({
+        id: Date.now(),
+        date: new Date().toISOString(),
+        day: currentDay,
+        data
       });
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(logs));
+      setTab('history');
+    }
 
-      // Build accordion: one item per date
-      Object.entries(byDate).forEach(([dateLabel, entries]) => {
-        const item = document.createElement('div');
-        item.className = 'day-item';
+    // Render saved workouts in History tab
+    function renderHistory(){
+      const container = document.getElementById('history-list');
+      if (!container) return;
+      const logs = JSON.parse(localStorage.getItem(STORAGE_KEY) || '[]').slice().reverse();
 
-        const btn = document.createElement('button');
-        btn.className = 'day-button';
-        btn.type = 'button';
+      if (!logs.length) {
+        container.innerHTML = `<div class="bg-white rounded-2xl p-6 text-center text-gray-500 text-sm">No workouts saved yet. Complete a session on Day 1 or Day 2 to see it here.</div>`;
+        return;
+      }
 
-        const left = document.createElement('div');
-        left.innerHTML = `<div class="day-header">${dateLabel}</div><div class="meta">${entries.length} session${entries.length>1?'s':''}</div>`;
+      container.innerHTML = `<div class="day-accordion">` + logs.map((log, idx) => {
+        const d = new Date(log.date);
+        const dateStr = d.toLocaleDateString(undefined, { weekday: 'short', month: 'short', day: 'numeric', year: 'numeric' });
+        const dayLabel = log.day === 'day1' ? 'Day 1' : 'Day 2';
 
-        // compute summary counts: total exercises across sessions
-        const uniqueExercises = new Set();
-        entries.forEach(s => s.data.forEach(ex => uniqueExercises.add(ex.id)));
-        const rightMeta = document.createElement('div');
-        rightMeta.innerHTML = `<div class="meta">${uniqueExercises.size} exercises</div>`;
+        const rows = (log.data || []).map(ex => {
+          const s1 = ex.set1 && (ex.set1.weight || ex.set1.reps)
+            ? `${ex.set1.weight ? ex.set1.weight + ' lbs' : 'BW'} × ${ex.set1.reps || '-'}`
+            : '—';
+          const s2 = ex.set2 && (ex.set2.weight || ex.set2.reps)
+            ? `${ex.set2.weight ? ex.set2.weight + ' lbs' : 'BW'} × ${ex.set2.reps || '-'}`
+            : '—';
 
-        btn.appendChild(left);
-        btn.appendChild(rightMeta);
-
-        const details = document.createElement('div');
-        details.className = 'day-details';
-
-        // Button actions: toggle details
-        btn.addEventListener('click', () => {
-          const open = details.classList.toggle('open');
-          btn.querySelector('.meta').textContent = open ? `${entries.length} session${entries.length>1?'s':''}` : `${entries.length} session${entries.length>1?'s':''}`;
-        });
-
-        // Build a compact list of exercises and the last saved values for that date
-        // For clarity we show, per exercise, the latest entry within that date (if multiple sessions that day)
-        const exerciseMap = {}; // id -> {set1,set2, lastSessionTime}
-        entries.forEach(session => {
-          session.data.forEach(ex => {
-            // treat each exercise in the order they appeared; prefer later sessions (within that day)
-            const existing = exerciseMap[ex.id];
-            const sessionTime = new Date(session.date).getTime();
-            if (!existing || sessionTime > existing.lastSessionTime) {
-              exerciseMap[ex.id] = {
-                set1: { weight: ex.set1?.weight || null, reps: ex.set1?.reps || null },
-                set2: { weight: ex.set2?.weight || null, reps: ex.set2?.reps || null },
-                lastSessionTime: sessionTime
-              };
-            }
-          });
-        });
-
-        // Prepare an ordered list using EXERCISE_ORDER (so UI is stable)
-        const exercisesContainer = document.createElement('div');
-        exercisesContainer.className = 'pt-2';
-
-        EXERCISE_ORDER.forEach(exId => {
-          const ex = exerciseMap[exId];
-          if (!ex) return;
-          const row = document.createElement('div');
-          row.className = 'exercise-row';
-          const leftName = document.createElement('div');
-          leftName.innerHTML = `<div class="exercise-name">${formatExerciseId(exId)}</div><div class="set-meta">${new Date(ex.lastSessionTime).toLocaleTimeString()}</div>`;
-          const rightData = document.createElement('div');
-          rightData.style.textAlign = 'right';
-          rightData.innerHTML = `
-            <div class="small-pill">S1: ${ex.set1.weight || '-'} × ${ex.set1.reps || '-'}</div>
-            <div style="height:6px"></div>
-            <div class="small-pill">S2: ${ex.set2.weight || '-'} × ${ex.set2.reps || '-'}</div>
+          return `
+            <div class="exercise-row">
+              <div>
+                <div class="exercise-name text-sm text-gray-900">${ex.name || EXERCISE_NAMES[ex.id] || ex.id}</div>
+              </div>
+              <div class="flex gap-2 flex-wrap justify-end">
+                <span class="small-pill">S1: ${s1}</span>
+                <span class="small-pill">S2: ${s2}</span>
+              </div>
+            </div>
           `;
-          row.appendChild(leftName);
-          row.appendChild(rightData);
-          exercisesContainer.appendChild(row);
-        });
+        }).join('');
 
-        // Add delete button for this day (removes all sessions for that date)
-        const actionsRow = document.createElement('div');
-        actionsRow.className = 'flex justify-end gap-3 pt-3';
-        const deleteBtn = document.createElement('button');
-        deleteBtn.className = 'text-sm text-red-600';
-        deleteBtn.textContent = 'Delete day';
-        deleteBtn.addEventListener('click', () => {
-          if (!confirm('Delete all sessions for ' + dateLabel + '?')) return;
-          // remove entries with the same date label
-          const remaining = stored.filter(s => {
-            const key = new Date(s.date).toLocaleDateString();
-            return key !== dateLabel;
-          });
-          localStorage.setItem(STORAGE_KEY, JSON.stringify(remaining));
-          renderHistory();
-        });
-        actionsRow.appendChild(deleteBtn);
-
-        details.appendChild(exercisesContainer);
-        details.appendChild(actionsRow);
-
-        item.appendChild(btn);
-        item.appendChild(details);
-
-        const wrapper = document.createElement('div');
-        wrapper.className = 'day-accordion';
-        wrapper.appendChild(item);
-        list.appendChild(wrapper);
-      });
-
-      // Wire expand/collapse all
-      document.getElementById('expand-all').onclick = () => {
-        document.querySelectorAll('.day-details').forEach(d => d.classList.add('open'));
-      };
-      document.getElementById('collapse-all').onclick = () => {
-        document.querySelectorAll('.day-details').forEach(d => d.classList.remove('open'));
-      };
+        return `
+          <div class="day-item">
+            <button type="button" class="day-button" onclick="this.nextElementSibling.classList.toggle('open')">
+              <div>
+                <div class="day-header text-gray-900">${dayLabel} — ${dateStr}</div>
+                <div class="meta">${(log.data || []).length} exercises logged</div>
+              </div>
+              <span class="text-gray-400 text-sm">▼</span>
+            </button>
+            <div class="day-details ${idx === 0 ? 'open' : ''}">
+              ${rows}
+            </div>
+          </div>
+        `;
+      }).join('') + `</div>`;
     }
 
-    function formatExerciseId(id){
-      return {
-        squats: 'Squats',
-        deadlift: 'Deadlift',
-        pullups: 'Pull-ups',
-        curls: 'Biceps Curls',
-        skullcrushers: 'Tricep Extensions',
-        calfraises: 'Calf Raises',
-        facepulls: 'Face Pulls',
-        benchpress: 'Bench Press',
-        seatedpress: 'Seated DB Press',
-        cablerows: 'Cable Rows',
-        leglifts: 'Hanging Leg Lifts',
-        cablepulls: 'Cable Pulls'
-      }[id] || id;
-    }
+    document.getElementById('expand-all')?.addEventListener('click', () => {
+      document.querySelectorAll('#history-list .day-details').forEach(el => el.classList.add('open'));
+    });
 
-    // initial boot
+    document.getElementById('collapse-all')?.addEventListener('click', () => {
+      document.querySelectorAll('#history-list .day-details').forEach(el => el.classList.remove('open'));
+    });
+
+    // Initialize on load
     makeRepFocusable();
     markRecommendedReps();
-    setTab('day1');
+    loadPreviousWeights();
   </script>
 </body>
 </html>
