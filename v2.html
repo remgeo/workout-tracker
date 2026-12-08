@@ -559,4 +559,881 @@
                 </div>
                 <div class="flex flex-col items-center bg-gray-50 border border-gray-200 rounded-xl p-2">
                   <span class="text-xs font-bold text-gray-600 mb-1">10</span>
-                  <input type="number" min="0" inputmode="numeric" placeholder="0" data-plate="10"
+                  <input type="number" min="0" inputmode="numeric" placeholder="0" data-plate="10" oninput="calculatePlates('benchpress', 2)" class="w-full text-center font-bold text-base bg-white border border-gray-300 rounded-lg py-1.5 outline-none focus:border-blue-500">
+                </div>
+                <div class="flex flex-col items-center bg-gray-50 border border-gray-200 rounded-xl p-2">
+                  <span class="text-xs font-bold text-gray-600 mb-1">5</span>
+                  <input type="number" min="0" inputmode="numeric" placeholder="0" data-plate="5" oninput="calculatePlates('benchpress', 2)" class="w-full text-center font-bold text-base bg-white border border-gray-300 rounded-lg py-1.5 outline-none focus:border-blue-500">
+                </div>
+              </div>
+              <input type="hidden" data-ex="benchpress" data-set="2" value="">
+            </div>
+
+            <div id="benchpress-2-db-wrap" class="hidden mb-4">
+              <div class="flex items-center gap-3 flex-wrap">
+                <input type="number" min="0" step="any" placeholder="lbs" class="w-28 px-4 py-3 border border-gray-300 rounded-xl text-center text-lg outline-none focus:border-blue-500" data-db-ex="benchpress" data-set="2" oninput="updateDoubledWeight('benchpress', 2)">
+                <span class="bg-gray-100 text-gray-700 font-bold px-3 py-2 rounded-xl text-sm">×2</span>
+                <span class="bg-blue-50 border border-blue-200 text-blue-800 px-3 py-1.5 rounded-lg text-sm font-bold">
+                  = <span id="benchpress-2-db-total">0</span> lbs
+                </span>
+              </div>
+            </div>
+
+            <div class="reps-wrap" data-reps="benchpress-2">
+              <div class="rep-circle" data-rep="6">6</div><div class="rep-circle" data-rep="7">7</div><div class="rep-circle" data-rep="8">8</div>
+              <div class="rep-circle" data-rep="9">9</div><div class="rep-circle" data-rep="10">10</div><div class="rep-circle" data-rep="11">11</div><div class="rep-circle" data-rep="12">12</div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Seated DB Press -->
+      <section class="bg-white rounded-2xl shadow-sm p-6">
+        <h2 class="text-xl font-bold mb-1">Vertical Pushes</h2>
+        <p class="text-sm text-gray-600 mb-5">Seated Dumbbell Press</p>
+        <div class="space-y-6">
+          <div>
+            <p class="font-medium mb-3 text-gray-700">SET 1</p>
+            <div class="flex items-center gap-3 flex-wrap mb-4">
+              <input type="number" min="0" step="any" placeholder="lbs" class="w-28 px-4 py-3 border border-gray-300 rounded-xl text-center text-lg outline-none focus:border-blue-500" data-db-ex="seatedpress" data-set="1" oninput="updateDoubledWeight('seatedpress', 1)">
+              <span class="bg-gray-100 text-gray-700 font-bold px-3 py-2 rounded-xl text-sm">×2</span>
+              <span class="bg-blue-50 border border-blue-200 text-blue-800 px-3 py-1.5 rounded-lg text-sm font-bold">
+                = <span id="seatedpress-1-db-total">0</span> lbs
+              </span>
+            </div>
+            <div class="reps-wrap" data-reps="seatedpress-1">
+              <div class="rep-circle" data-rep="4">4</div><div class="rep-circle" data-rep="5">5</div><div class="rep-circle" data-rep="6">6</div>
+              <div class="rep-circle" data-rep="7">7</div><div class="rep-circle" data-rep="8">8</div><div class="rep-circle" data-rep="9">9</div><div class="rep-circle" data-rep="10">10</div>
+            </div>
+          </div>
+
+          <div>
+            <p class="font-medium mb-3 text-gray-700">SET 2</p>
+            <div class="flex items-center gap-3 flex-wrap mb-4">
+              <input type="number" min="0" step="any" placeholder="lbs" class="w-28 px-4 py-3 border border-gray-300 rounded-xl text-center text-lg outline-none focus:border-blue-500" data-db-ex="seatedpress" data-set="2" oninput="updateDoubledWeight('seatedpress', 2)">
+              <span class="bg-gray-100 text-gray-700 font-bold px-3 py-2 rounded-xl text-sm">×2</span>
+              <span class="bg-blue-50 border border-blue-200 text-blue-800 px-3 py-1.5 rounded-lg text-sm font-bold">
+                = <span id="seatedpress-2-db-total">0</span> lbs
+              </span>
+            </div>
+            <div class="reps-wrap" data-reps="seatedpress-2">
+              <div class="rep-circle" data-rep="6">6</div><div class="rep-circle" data-rep="7">7</div><div class="rep-circle" data-rep="8">8</div>
+              <div class="rep-circle" data-rep="9">9</div><div class="rep-circle" data-rep="10">10</div><div class="rep-circle" data-rep="11">11</div><div class="rep-circle" data-rep="12">12</div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Cable Rows -->
+      <section class="bg-white rounded-2xl shadow-sm p-6">
+        <h2 class="text-xl font-bold mb-1">Horizontal Pulls</h2>
+        <p class="text-sm text-gray-600 mb-5">Cable Rows</p>
+        <div class="space-y-6">
+          <div>
+            <p class="font-medium mb-3 text-gray-700">SET 1</p>
+            <div class="flex items-center gap-4 flex-wrap">
+              <input type="number" placeholder="lbs" class="w-28 px-4 py-3 border border-gray-300 rounded-xl text-center text-lg outline-none" data-ex="cablerows" data-set="1">
+              <div class="reps-wrap" data-reps="cablerows-1">
+                <div class="rep-circle" data-rep="4">4</div><div class="rep-circle" data-rep="5">5</div><div class="rep-circle" data-rep="6">6</div>
+                <div class="rep-circle" data-rep="7">7</div><div class="rep-circle" data-rep="8">8</div><div class="rep-circle" data-rep="9">9</div><div class="rep-circle" data-rep="10">10</div>
+              </div>
+            </div>
+          </div>
+
+          <div>
+            <p class="font-medium mb-3 text-gray-700">SET 2</p>
+            <div class="flex items-center gap-4 flex-wrap">
+              <input type="number" placeholder="lbs" class="w-28 px-4 py-3 border border-gray-300 rounded-xl text-center text-lg outline-none" data-ex="cablerows" data-set="2">
+              <div class="reps-wrap" data-reps="cablerows-2">
+                <div class="rep-circle" data-rep="6">6</div><div class="rep-circle" data-rep="7">7</div><div class="rep-circle" data-rep="8">8</div>
+                <div class="rep-circle" data-rep="9">9</div><div class="rep-circle" data-rep="10">10</div><div class="rep-circle" data-rep="11">11</div><div class="rep-circle" data-rep="12">12</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ISOLATION header -->
+      <div class="text-center mb-6">
+        <span class="bg-blue-100 text-blue-800 px-4 py-1.5 rounded-full text-sm font-bold tracking-wider">ISOLATION</span>
+      </div>
+
+      <!-- Biceps -->
+      <section class="bg-white rounded-2xl shadow-sm p-6">
+        <div class="flex items-center justify-between gap-2 mb-4">
+          <h2 class="text-xl font-bold">Biceps</h2>
+          <div class="inline-flex bg-gray-100 p-1 rounded-xl border border-gray-200" role="group" aria-label="Biceps Variation">
+            <button type="button" id="curls-var-dumbbell" onclick="setCurlVariant('Dumbbell Curls')" class="px-3 py-1.5 rounded-lg text-xs font-semibold transition-all bg-white text-blue-600 shadow-sm">
+              Dumbbell Curls
+            </button>
+            <button type="button" id="curls-var-cable" onclick="setCurlVariant('Cable Curls')" class="px-3 py-1.5 rounded-lg text-xs font-medium transition-all text-gray-600 hover:text-gray-900">
+              Cable Curls
+            </button>
+          </div>
+        </div>
+        <input type="hidden" id="curls-variant-val" value="Dumbbell Curls">
+
+        <div class="space-y-6">
+          <div>
+            <p class="font-medium mb-3 text-gray-700">SET 1</p>
+            <div id="curls-1-db-wrap" class="flex items-center gap-3 flex-wrap mb-4">
+              <input type="number" min="0" step="any" placeholder="lbs" class="w-28 px-4 py-3 border border-gray-300 rounded-xl text-center text-lg outline-none focus:border-blue-500" data-db-ex="curls" data-set="1" oninput="updateDoubledWeight('curls', 1)">
+              <span class="bg-gray-100 text-gray-700 font-bold px-3 py-2 rounded-xl text-sm">×2</span>
+              <span class="bg-blue-50 border border-blue-200 text-blue-800 px-3 py-1.5 rounded-lg text-sm font-bold">
+                = <span id="curls-1-db-total">0</span> lbs
+              </span>
+            </div>
+            <div id="curls-1-cable-wrap" class="hidden mb-4">
+              <input type="number" placeholder="lbs" class="w-28 px-4 py-3 border border-gray-300 rounded-xl text-center text-lg outline-none" data-ex="curls" data-set="1">
+            </div>
+            <div class="reps-wrap" data-reps="curls-1">
+              <div class="rep-circle" data-rep="10">10</div><div class="rep-circle" data-rep="11">11</div><div class="rep-circle" data-rep="12">12</div>
+              <div class="rep-circle" data-rep="13">13</div><div class="rep-circle" data-rep="14">14</div><div class="rep-circle" data-rep="15">15</div>
+            </div>
+          </div>
+
+          <div>
+            <p class="font-medium mb-3 text-gray-700">SET 2</p>
+            <div id="curls-2-db-wrap" class="flex items-center gap-3 flex-wrap mb-4">
+              <input type="number" min="0" step="any" placeholder="lbs" class="w-28 px-4 py-3 border border-gray-300 rounded-xl text-center text-lg outline-none focus:border-blue-500" data-db-ex="curls" data-set="2" oninput="updateDoubledWeight('curls', 2)">
+              <span class="bg-gray-100 text-gray-700 font-bold px-3 py-2 rounded-xl text-sm">×2</span>
+              <span class="bg-blue-50 border border-blue-200 text-blue-800 px-3 py-1.5 rounded-lg text-sm font-bold">
+                = <span id="curls-2-db-total">0</span> lbs
+              </span>
+            </div>
+            <div id="curls-2-cable-wrap" class="hidden mb-4">
+              <input type="number" placeholder="lbs" class="w-28 px-4 py-3 border border-gray-300 rounded-xl text-center text-lg outline-none" data-ex="curls" data-set="2">
+            </div>
+            <div class="reps-wrap" data-reps="curls-2">
+              <div class="rep-circle" data-rep="10">10</div><div class="rep-circle" data-rep="11">11</div><div class="rep-circle" data-rep="12">12</div>
+              <div class="rep-circle" data-rep="13">13</div><div class="rep-circle" data-rep="14">14</div><div class="rep-circle" data-rep="15">15</div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Abs -->
+      <section class="bg-white rounded-2xl shadow-sm p-6">
+        <h2 class="text-xl font-bold mb-1">Abs</h2>
+        <p class="text-sm text-gray-600 mb-5">Leg Lifts</p>
+        <div class="space-y-6">
+          <div>
+            <p class="font-medium mb-3 text-gray-700">SET 1</p>
+            <div class="grid grid-cols-2 gap-3">
+              <div class="bg-gray-50 border border-gray-200 rounded-xl p-3">
+                <label for="leglifts-1-straight" class="block text-xs font-bold text-gray-700 mb-1.5">Straight Leg Lifts</label>
+                <input id="leglifts-1-straight" type="number" min="0" inputmode="numeric" placeholder="Reps" class="w-full px-3 py-2.5 bg-white border border-gray-300 rounded-lg text-center text-base font-semibold outline-none focus:border-blue-500">
+              </div>
+              <div class="bg-gray-50 border border-gray-200 rounded-xl p-3">
+                <label for="leglifts-1-bent" class="block text-xs font-bold text-gray-700 mb-1.5">Bent Leg Lifts</label>
+                <input id="leglifts-1-bent" type="number" min="0" inputmode="numeric" placeholder="Reps" class="w-full px-3 py-2.5 bg-white border border-gray-300 rounded-lg text-center text-base font-semibold outline-none focus:border-blue-500">
+              </div>
+            </div>
+          </div>
+
+          <div>
+            <p class="font-medium mb-3 text-gray-700">SET 2</p>
+            <div class="grid grid-cols-2 gap-3">
+              <div class="bg-gray-50 border border-gray-200 rounded-xl p-3">
+                <label for="leglifts-2-straight" class="block text-xs font-bold text-gray-700 mb-1.5">Straight Leg Lifts</label>
+                <input id="leglifts-2-straight" type="number" min="0" inputmode="numeric" placeholder="Reps" class="w-full px-3 py-2.5 bg-white border border-gray-300 rounded-lg text-center text-base font-semibold outline-none focus:border-blue-500">
+              </div>
+              <div class="bg-gray-50 border border-gray-200 rounded-xl p-3">
+                <label for="leglifts-2-bent" class="block text-xs font-bold text-gray-700 mb-1.5">Bent Leg Lifts</label>
+                <input id="leglifts-2-bent" type="number" min="0" inputmode="numeric" placeholder="Reps" class="w-full px-3 py-2.5 bg-white border border-gray-300 rounded-lg text-center text-base font-semibold outline-none focus:border-blue-500">
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Rear Delts -->
+      <section class="bg-white rounded-2xl shadow-sm p-6">
+        <h2 class="text-xl font-bold mb-1">Rear Delts</h2>
+        <p class="text-sm text-gray-600 mb-5">Reverse Flys</p>
+        <div class="space-y-6">
+          <div>
+            <p class="font-medium mb-3 text-gray-700">SET 1</p>
+            <div class="flex items-center gap-4 flex-wrap">
+              <input type="number" placeholder="lbs" class="w-28 px-4 py-3 border border-gray-300 rounded-xl text-center text-lg outline-none" data-ex="cablepulls" data-set="1">
+              <div class="reps-wrap" data-reps="cablepulls-1">
+                <div class="rep-circle" data-rep="10">10</div><div class="rep-circle" data-rep="11">11</div><div class="rep-circle" data-rep="12">12</div>
+                <div class="rep-circle" data-rep="13">13</div><div class="rep-circle" data-rep="14">14</div><div class="rep-circle" data-rep="15">15</div>
+              </div>
+            </div>
+          </div>
+
+          <div>
+            <p class="font-medium mb-3 text-gray-700">SET 2</p>
+            <div class="flex items-center gap-4 flex-wrap">
+              <input type="number" placeholder="lbs" class="w-28 px-4 py-3 border border-gray-300 rounded-xl text-center text-lg outline-none" data-ex="cablepulls" data-set="2">
+              <div class="reps-wrap" data-reps="cablepulls-2">
+                <div class="rep-circle" data-rep="10">10</div><div class="rep-circle" data-rep="11">11</div><div class="rep-circle" data-rep="12">12</div>
+                <div class="rep-circle" data-rep="13">13</div><div class="rep-circle" data-rep="14">14</div><div class="rep-circle" data-rep="15">15</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <!-- History -->
+    <div id="history" class="hidden space-y-6">
+      <div class="text-center -mt-2 mb-6">
+        <h1 class="text-3xl font-bold text-gray-900">History</h1>
+        <p class="text-gray-600">Daily summary of saved workouts</p>
+      </div>
+
+      <div class="flex items-center gap-3 justify-center mb-3">
+        <button id="expand-all" class="text-sm text-blue-600">Expand all</button>
+        <button id="collapse-all" class="text-sm text-gray-600">Collapse all</button>
+      </div>
+
+      <div id="history-list" class="space-y-4"></div>
+    </div>
+  </main>
+
+  <!-- Complete Button -->
+  <div id="complete-btn" class="fixed bottom-6 left-1/2 -translate-x-1/2 w-[calc(100%-3rem)] max-w-md z-40">
+    <button onclick="completeWorkout()" class="w-full bg-blue-600 hover:bg-blue-700 text-white font-bold py-5 rounded-full shadow-2xl flex items-center justify-center gap-3 text-lg transition-colors">
+      <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/></svg>
+      Complete Workout
+    </button>
+  </div>
+
+  <script>
+    const STORAGE_KEY = 'workoutLogFinal';
+    let currentDay = 'day1';
+
+    const EXERCISE_ORDER = [
+      'squats', 'deadlift', 'calfraises', 'pullups', 'skullcrushers', 'facepulls',
+      'benchpress', 'seatedpress', 'cablerows', 'curls', 'leglifts', 'cablepulls'
+    ];
+
+    const DAY_EXERCISES = {
+      day1: ['squats', 'deadlift', 'calfraises', 'pullups', 'skullcrushers', 'facepulls'],
+      day2: ['benchpress', 'seatedpress', 'cablerows', 'curls', 'leglifts', 'cablepulls']
+    };
+
+    const EXERCISE_NAMES = {
+      squats: 'Squats',
+      deadlift: 'Deadlift',
+      calfraises: 'Calf Raises',
+      pullups: 'Pull-ups',
+      skullcrushers: 'Tricep extensions',
+      facepulls: 'Face Pulls',
+      benchpress: 'Bench Press',
+      seatedpress: 'Seated Dumbbell Press',
+      cablerows: 'Cable Rows',
+      curls: 'Curls',
+      leglifts: 'Abs',
+      cablepulls: 'Reverse Flys'
+    };
+
+    function getDayContainer() {
+      return document.getElementById(currentDay);
+    }
+
+    function applyToggleStyles(activeBtn, inactiveBtn) {
+      if (!activeBtn || !inactiveBtn) return;
+      activeBtn.className = 'px-3 py-1.5 rounded-lg text-xs font-semibold transition-all bg-white text-blue-600 shadow-sm';
+      inactiveBtn.className = 'px-3 py-1.5 rounded-lg text-xs font-medium transition-all text-gray-600 hover:text-gray-900';
+    }
+
+    function setSquatVariant(variant) {
+      const hiddenInput = document.getElementById('squats-variant-val');
+      if (hiddenInput) hiddenInput.value = variant;
+      const btnLeg = document.getElementById('squats-var-legpress');
+      const btnBar = document.getElementById('squats-var-barbell');
+      if (variant === 'Leg Press') {
+        applyToggleStyles(btnLeg, btnBar);
+      } else {
+        applyToggleStyles(btnBar, btnLeg);
+      }
+    }
+
+    function setCalvesVariant(variant) {
+      const hiddenInput = document.getElementById('calves-variant-val');
+      if (hiddenInput) hiddenInput.value = variant;
+      const btnPlates = document.getElementById('calves-var-plates');
+      const btnStack = document.getElementById('calves-var-stack');
+      const isPlates = variant === 'Plates';
+
+      if (isPlates) {
+        applyToggleStyles(btnPlates, btnStack);
+      } else {
+        applyToggleStyles(btnStack, btnPlates);
+      }
+
+      [1, 2].forEach(setNum => {
+        const platesWrap = document.getElementById(`calfraises-${setNum}-plates-wrap`);
+        const stackWrap = document.getElementById(`calfraises-${setNum}-stack-wrap`);
+        const badge = document.getElementById(`calfraises-${setNum}-total-badge`);
+        if (platesWrap) platesWrap.classList.toggle('hidden', !isPlates);
+        if (stackWrap) stackWrap.classList.toggle('hidden', isPlates);
+        if (badge) badge.classList.toggle('hidden', !isPlates);
+      });
+    }
+
+    function setBenchVariant(variant) {
+      const hiddenInput = document.getElementById('bench-variant-val');
+      if (hiddenInput) hiddenInput.value = variant;
+      const btnBench = document.getElementById('bench-var-bench');
+      const btnDb = document.getElementById('bench-var-dumbbell');
+      const isBench = variant === 'Bench Press';
+
+      if (isBench) {
+        applyToggleStyles(btnBench, btnDb);
+      } else {
+        applyToggleStyles(btnDb, btnBench);
+      }
+
+      [1, 2].forEach(setNum => {
+        const platesWrap = document.getElementById(`benchpress-${setNum}-plates-wrap`);
+        const dbWrap = document.getElementById(`benchpress-${setNum}-db-wrap`);
+        const badge = document.getElementById(`benchpress-${setNum}-total-badge`);
+        if (platesWrap) platesWrap.classList.toggle('hidden', !isBench);
+        if (dbWrap) dbWrap.classList.toggle('hidden', isBench);
+        if (badge) badge.classList.toggle('hidden', !isBench);
+      });
+    }
+
+    function setCurlVariant(variant) {
+      const hiddenInput = document.getElementById('curls-variant-val');
+      if (hiddenInput) hiddenInput.value = variant;
+      const btnDb = document.getElementById('curls-var-dumbbell');
+      const btnCable = document.getElementById('curls-var-cable');
+      const isDb = variant === 'Dumbbell Curls';
+
+      if (isDb) {
+        applyToggleStyles(btnDb, btnCable);
+      } else {
+        applyToggleStyles(btnCable, btnDb);
+      }
+
+      [1, 2].forEach(setNum => {
+        const dbWrap = document.getElementById(`curls-${setNum}-db-wrap`);
+        const cableWrap = document.getElementById(`curls-${setNum}-cable-wrap`);
+        if (dbWrap) dbWrap.classList.toggle('hidden', !isDb);
+        if (cableWrap) cableWrap.classList.toggle('hidden', isDb);
+      });
+    }
+
+    function updateDoubledWeight(exId, setNum) {
+      const inp = document.querySelector(`input[data-db-ex="${exId}"][data-set="${setNum}"]`);
+      const totalEl = document.getElementById(`${exId}-${setNum}-db-total`);
+      if (!inp || !totalEl) return;
+
+      const raw = parseFloat(inp.value);
+      const doubled = !isNaN(raw) && raw > 0 ? raw * 2 : 0;
+      totalEl.textContent = doubled;
+      return doubled > 0 ? String(doubled) : null;
+    }
+
+    function getDoubledInputValue(exId, setNum) {
+      const inp = document.querySelector(`input[data-db-ex="${exId}"][data-set="${setNum}"]`);
+      return inp && inp.value.trim() !== '' ? inp.value.trim() : null;
+    }
+
+    function setDoubledInputValue(exId, setNum, val) {
+      const inp = document.querySelector(`input[data-db-ex="${exId}"][data-set="${setNum}"]`);
+      if (!inp) return;
+      inp.value = val || '';
+      updateDoubledWeight(exId, setNum);
+    }
+
+    function calculatePlates(exId, setNum) {
+      const container = document.querySelector(`[data-plate-calc="${exId}"][data-set="${setNum}"]`);
+      if (!container) return;
+
+      let total = 0;
+      container.querySelectorAll('input[data-plate]').forEach(inp => {
+        const plateWeight = Number(inp.dataset.plate) || 0;
+        const count = Math.max(0, Number(inp.value) || 0);
+        total += plateWeight * count;
+      });
+
+      const totalEl = document.getElementById(`${exId}-${setNum}-total`);
+      if (totalEl) totalEl.textContent = total;
+
+      const hiddenWeightInput = document.querySelector(`input[type="hidden"][data-ex="${exId}"][data-set="${setNum}"]`);
+      if (hiddenWeightInput) {
+        hiddenWeightInput.value = total > 0 ? total : '';
+      }
+    }
+
+    function getPlateCounts(exId, setNum) {
+      const container = document.querySelector(`[data-plate-calc="${exId}"][data-set="${setNum}"]`);
+      if (!container) return null;
+      const plates = {};
+      container.querySelectorAll('input[data-plate]').forEach(inp => {
+        const val = Number(inp.value);
+        if (val > 0) plates[inp.dataset.plate] = val;
+      });
+      return Object.keys(plates).length ? plates : null;
+    }
+
+    function setPlateCounts(exId, setNum, plates) {
+      const container = document.querySelector(`[data-plate-calc="${exId}"][data-set="${setNum}"]`);
+      if (!container) return;
+      container.querySelectorAll('input[data-plate]').forEach(inp => {
+        const p = inp.dataset.plate;
+        inp.value = plates && plates[p] ? plates[p] : '';
+      });
+      calculatePlates(exId, setNum);
+    }
+
+    // Rep circle selection
+    document.addEventListener('click', e => {
+      if (e.target.classList.contains('rep-circle')) {
+        const container = e.target.closest('[data-reps]');
+        if (!container) return;
+        container.querySelectorAll('.rep-circle').forEach(c => c.classList.remove('selected'));
+        e.target.classList.add('selected');
+      }
+    });
+
+    document.addEventListener('keydown', e => {
+      if ((e.key === 'Enter' || e.key === ' ') && document.activeElement?.classList?.contains('rep-circle')) {
+        document.activeElement.click();
+        e.preventDefault();
+      }
+    });
+
+    function makeRepFocusable(){
+      document.querySelectorAll('.rep-circle').forEach(el => el.setAttribute('tabindex','0'));
+    }
+
+    const ISOLATION_EXS = new Set(['curls','skullcrushers','calfraises','leglifts','cablepulls','facepulls']);
+
+    function markRecommendedReps(){
+      document.querySelectorAll('[data-reps]').forEach(container => {
+        const id = container.dataset.reps || '';
+        const isSet1 = id.endsWith('-1');
+        const isSet2 = id.endsWith('-2');
+        const baseId = id.replace(/-(1|2)$/, '');
+        const isIso = ISOLATION_EXS.has(baseId);
+
+        container.querySelectorAll('.rep-circle').forEach(el => {
+          el.classList.remove('recommended');
+          const r = Number(el.dataset.rep);
+          if (isIso) {
+            if (r >= 10 && r <= 15) el.classList.add('recommended');
+          } else {
+            if (isSet1 && r >= 6 && r <= 8) el.classList.add('recommended');
+            if (isSet2 && r >= 8 && r <= 10) el.classList.add('recommended');
+            if (!isSet1 && !isSet2 && r >= 6 && r <= 10) el.classList.add('recommended');
+          }
+        });
+      });
+    }
+
+    function loadPreviousWeights(){
+      const logs = JSON.parse(localStorage.getItem(STORAGE_KEY) || '[]');
+      const last = logs.slice().reverse().find(l => l.day === currentDay);
+      if (!last) return;
+
+      last.data.forEach(ex => {
+        if (ex.id === 'squats') {
+          if (ex.variant) setSquatVariant(ex.variant);
+          if (ex.set1?.plates) setPlateCounts('squats', 1, ex.set1.plates);
+          if (ex.set2?.plates) setPlateCounts('squats', 2, ex.set2.plates);
+          if (ex.set1?.reps) selectRep('squats-1', ex.set1.reps);
+          if (ex.set2?.reps) selectRep('squats-2', ex.set2.reps);
+        } else if (ex.id === 'deadlift') {
+          if (ex.set1?.plates) setPlateCounts('deadlift', 1, ex.set1.plates);
+          if (ex.set2?.plates) setPlateCounts('deadlift', 2, ex.set2.plates);
+          if (ex.set1?.reps) selectRep('deadlift-1', ex.set1.reps);
+          if (ex.set2?.reps) selectRep('deadlift-2', ex.set2.reps);
+        } else if (ex.id === 'calfraises') {
+          const mode = ex.variant || 'Plates';
+          setCalvesVariant(mode);
+          if (mode === 'Stack') {
+            const s1 = document.querySelector('[data-stack-ex="calfraises"][data-set="1"]');
+            const s2 = document.querySelector('[data-stack-ex="calfraises"][data-set="2"]');
+            if (s1 && ex.set1?.weight) s1.value = ex.set1.weight;
+            if (s2 && ex.set2?.weight) s2.value = ex.set2.weight;
+          } else {
+            if (ex.set1?.plates) setPlateCounts('calfraises', 1, ex.set1.plates);
+            if (ex.set2?.plates) setPlateCounts('calfraises', 2, ex.set2.plates);
+          }
+          if (ex.set1?.reps) selectRep('calfraises-1', ex.set1.reps);
+          if (ex.set2?.reps) selectRep('calfraises-2', ex.set2.reps);
+        } else if (ex.id === 'pullups') {
+          const r1Inp = document.getElementById('pullups-1-reps');
+          const r2Inp = document.getElementById('pullups-2-reps');
+          if (r1Inp && ex.set1?.reps) r1Inp.value = ex.set1.reps;
+          if (r2Inp && ex.set2?.reps) r2Inp.value = ex.set2.reps;
+        } else if (ex.id === 'benchpress') {
+          if (ex.variant) setBenchVariant(ex.variant);
+          if (ex.variant === 'Dumbbell Press') {
+            setDoubledInputValue('benchpress', 1, ex.set1?.singleWeight ?? (ex.set1?.weight ? String(Number(ex.set1.weight) / 2) : ''));
+            setDoubledInputValue('benchpress', 2, ex.set2?.singleWeight ?? (ex.set2?.weight ? String(Number(ex.set2.weight) / 2) : ''));
+          } else {
+            if (ex.set1?.plates) setPlateCounts('benchpress', 1, ex.set1.plates);
+            if (ex.set2?.plates) setPlateCounts('benchpress', 2, ex.set2.plates);
+          }
+          if (ex.set1?.reps) selectRep('benchpress-1', ex.set1.reps);
+          if (ex.set2?.reps) selectRep('benchpress-2', ex.set2.reps);
+        } else if (ex.id === 'seatedpress') {
+          setDoubledInputValue('seatedpress', 1, ex.set1?.singleWeight ?? (ex.set1?.weight ? String(Number(ex.set1.weight) / 2) : ''));
+          setDoubledInputValue('seatedpress', 2, ex.set2?.singleWeight ?? (ex.set2?.weight ? String(Number(ex.set2.weight) / 2) : ''));
+          if (ex.set1?.reps) selectRep('seatedpress-1', ex.set1.reps);
+          if (ex.set2?.reps) selectRep('seatedpress-2', ex.set2.reps);
+        } else if (ex.id === 'curls') {
+          if (ex.variant) setCurlVariant(ex.variant);
+          if (ex.variant === 'Cable Curls') {
+            const inp1 = document.querySelector('#curls-1-cable-wrap input[data-ex="curls"][data-set="1"]');
+            const inp2 = document.querySelector('#curls-2-cable-wrap input[data-ex="curls"][data-set="2"]');
+            if (inp1 && ex.set1?.weight) inp1.value = ex.set1.weight;
+            if (inp2 && ex.set2?.weight) inp2.value = ex.set2.weight;
+          } else {
+            setDoubledInputValue('curls', 1, ex.set1?.singleWeight ?? (ex.set1?.weight ? String(Number(ex.set1.weight) / 2) : ''));
+            setDoubledInputValue('curls', 2, ex.set2?.singleWeight ?? (ex.set2?.weight ? String(Number(ex.set2.weight) / 2) : ''));
+          }
+          if (ex.set1?.reps) selectRep('curls-1', ex.set1.reps);
+          if (ex.set2?.reps) selectRep('curls-2', ex.set2.reps);
+        } else if (ex.id === 'leglifts') {
+          const s1Straight = document.getElementById('leglifts-1-straight');
+          const s1Bent = document.getElementById('leglifts-1-bent');
+          const s2Straight = document.getElementById('leglifts-2-straight');
+          const s2Bent = document.getElementById('leglifts-2-bent');
+          if (s1Straight && ex.set1?.straight) s1Straight.value = ex.set1.straight;
+          if (s1Bent && ex.set1?.bent) s1Bent.value = ex.set1.bent;
+          if (s2Straight && ex.set2?.straight) s2Straight.value = ex.set2.straight;
+          if (s2Bent && ex.set2?.bent) s2Bent.value = ex.set2.bent;
+        } else {
+          const inp1 = document.querySelector(`input:not([type="hidden"])[data-ex="${ex.id}"][data-set="1"]`);
+          const inp2 = document.querySelector(`input:not([type="hidden"])[data-ex="${ex.id}"][data-set="2"]`);
+          if (inp1 && ex.set1?.weight) inp1.value = ex.set1.weight;
+          if (inp2 && ex.set2?.weight) inp2.value = ex.set2.weight;
+          if (ex.set1?.reps) selectRep(`${ex.id}-1`, ex.set1.reps);
+          if (ex.set2?.reps) selectRep(`${ex.id}-2`, ex.set2.reps);
+        }
+      });
+    }
+
+    function selectRep(containerId, value){
+      const container = document.querySelector(`[data-reps="${containerId}"]`);
+      if (!container) return;
+      container.querySelectorAll('.rep-circle').forEach(c => c.classList.toggle('selected', c.dataset.rep == value));
+    }
+
+    function setTab(tab){
+      document.getElementById('day1').classList.toggle('hidden', tab !== 'day1');
+      document.getElementById('day2').classList.toggle('hidden', tab !== 'day2');
+      document.getElementById('history').classList.toggle('hidden', tab !== 'history');
+      document.getElementById('complete-btn').classList.toggle('hidden', tab === 'history');
+
+      document.querySelectorAll('button[id^="tab-"]').forEach(b => {
+        b.classList.toggle('text-blue-600', b.id === `tab-${tab}`);
+        b.classList.toggle('border-blue-600', b.id === `tab-${tab}`);
+        b.classList.toggle('font-semibold', b.id === `tab-${tab}`);
+        b.classList.toggle('text-gray-500', b.id !== `tab-${tab}`);
+        b.classList.toggle('border-transparent', b.id !== `tab-${tab}`);
+        b.classList.toggle('font-medium', b.id !== `tab-${tab}`);
+      });
+
+      if (tab !== 'history') {
+        currentDay = tab;
+        loadPreviousWeights();
+      } else {
+        renderHistory();
+      }
+    }
+
+    // Save ONLY the currently active workout day into localStorage
+    function completeWorkout(){
+      const activeDay = currentDay === 'day2' ? 'day2' : 'day1';
+      const activeContainer = document.getElementById(activeDay);
+      const activeIds = DAY_EXERCISES[activeDay] || [];
+      const data = [];
+
+      EXERCISE_ORDER.forEach(id => {
+        if (!activeIds.includes(id) || !activeContainer) return;
+
+        if (id === 'squats') {
+          const variant = activeContainer.querySelector('#squats-variant-val')?.value || 'Leg Press';
+          const w1 = activeContainer.querySelector('input[type="hidden"][data-ex="squats"][data-set="1"]')?.value.trim() || null;
+          const w2 = activeContainer.querySelector('input[type="hidden"][data-ex="squats"][data-set="2"]')?.value.trim() || null;
+          const r1 = activeContainer.querySelector('[data-reps="squats-1"] .rep-circle.selected')?.dataset.rep || null;
+          const r2 = activeContainer.querySelector('[data-reps="squats-2"] .rep-circle.selected')?.dataset.rep || null;
+          const p1 = getPlateCounts('squats', 1);
+          const p2 = getPlateCounts('squats', 2);
+
+          if (w1 || r1 || w2 || r2) {
+            data.push({
+              id,
+              name: `Squats (${variant})`,
+              variant,
+              set1: { weight: w1, reps: r1, plates: p1 },
+              set2: { weight: w2, reps: r2, plates: p2 }
+            });
+          }
+          return;
+        }
+
+        if (id === 'deadlift') {
+          const w1 = activeContainer.querySelector('input[type="hidden"][data-ex="deadlift"][data-set="1"]')?.value.trim() || null;
+          const w2 = activeContainer.querySelector('input[type="hidden"][data-ex="deadlift"][data-set="2"]')?.value.trim() || null;
+          const r1 = activeContainer.querySelector('[data-reps="deadlift-1"] .rep-circle.selected')?.dataset.rep || null;
+          const r2 = activeContainer.querySelector('[data-reps="deadlift-2"] .rep-circle.selected')?.dataset.rep || null;
+          const p1 = getPlateCounts('deadlift', 1);
+          const p2 = getPlateCounts('deadlift', 2);
+
+          if (w1 || r1 || w2 || r2) {
+            data.push({
+              id,
+              name: EXERCISE_NAMES[id],
+              set1: { weight: w1, reps: r1, plates: p1 },
+              set2: { weight: w2, reps: r2, plates: p2 }
+            });
+          }
+          return;
+        }
+
+        if (id === 'calfraises') {
+          const variant = activeContainer.querySelector('#calves-variant-val')?.value || 'Plates';
+          const isPlates = variant === 'Plates';
+          const w1 = isPlates
+            ? (activeContainer.querySelector('input[type="hidden"][data-ex="calfraises"][data-set="1"]')?.value.trim() || null)
+            : (activeContainer.querySelector('[data-stack-ex="calfraises"][data-set="1"]')?.value.trim() || null);
+          const w2 = isPlates
+            ? (activeContainer.querySelector('input[type="hidden"][data-ex="calfraises"][data-set="2"]')?.value.trim() || null)
+            : (activeContainer.querySelector('[data-stack-ex="calfraises"][data-set="2"]')?.value.trim() || null);
+          const r1 = activeContainer.querySelector('[data-reps="calfraises-1"] .rep-circle.selected')?.dataset.rep || null;
+          const r2 = activeContainer.querySelector('[data-reps="calfraises-2"] .rep-circle.selected')?.dataset.rep || null;
+
+          if (w1 || r1 || w2 || r2) {
+            data.push({
+              id,
+              name: `Calf Raises (${variant})`,
+              variant,
+              set1: { weight: w1, reps: r1, plates: isPlates ? getPlateCounts('calfraises', 1) : null },
+              set2: { weight: w2, reps: r2, plates: isPlates ? getPlateCounts('calfraises', 2) : null }
+            });
+          }
+          return;
+        }
+
+        if (id === 'pullups') {
+          const r1 = activeContainer.querySelector('#pullups-1-reps')?.value.trim() || null;
+          const r2 = activeContainer.querySelector('#pullups-2-reps')?.value.trim() || null;
+
+          if (r1 || r2) {
+            data.push({
+              id,
+              name: 'Pull-ups',
+              repsOnly: true,
+              set1: { weight: null, reps: r1 },
+              set2: { weight: null, reps: r2 }
+            });
+          }
+          return;
+        }
+
+        if (id === 'benchpress') {
+          const variant = activeContainer.querySelector('#bench-variant-val')?.value || 'Bench Press';
+          const isDb = variant === 'Dumbbell Press';
+          const single1 = isDb ? getDoubledInputValue('benchpress', 1) : null;
+          const single2 = isDb ? getDoubledInputValue('benchpress', 2) : null;
+          const w1 = isDb
+            ? updateDoubledWeight('benchpress', 1)
+            : (activeContainer.querySelector('input[type="hidden"][data-ex="benchpress"][data-set="1"]')?.value.trim() || null);
+          const w2 = isDb
+            ? updateDoubledWeight('benchpress', 2)
+            : (activeContainer.querySelector('input[type="hidden"][data-ex="benchpress"][data-set="2"]')?.value.trim() || null);
+          const r1 = activeContainer.querySelector('[data-reps="benchpress-1"] .rep-circle.selected')?.dataset.rep || null;
+          const r2 = activeContainer.querySelector('[data-reps="benchpress-2"] .rep-circle.selected')?.dataset.rep || null;
+
+          if (w1 || r1 || w2 || r2) {
+            data.push({
+              id,
+              name: variant,
+              variant,
+              set1: { weight: w1, singleWeight: single1, reps: r1, plates: isDb ? null : getPlateCounts('benchpress', 1) },
+              set2: { weight: w2, singleWeight: single2, reps: r2, plates: isDb ? null : getPlateCounts('benchpress', 2) }
+            });
+          }
+          return;
+        }
+
+        if (id === 'seatedpress') {
+          const single1 = getDoubledInputValue('seatedpress', 1);
+          const single2 = getDoubledInputValue('seatedpress', 2);
+          const w1 = updateDoubledWeight('seatedpress', 1);
+          const w2 = updateDoubledWeight('seatedpress', 2);
+          const r1 = activeContainer.querySelector('[data-reps="seatedpress-1"] .rep-circle.selected')?.dataset.rep || null;
+          const r2 = activeContainer.querySelector('[data-reps="seatedpress-2"] .rep-circle.selected')?.dataset.rep || null;
+
+          if (w1 || r1 || w2 || r2) {
+            data.push({
+              id,
+              name: EXERCISE_NAMES[id],
+              set1: { weight: w1, singleWeight: single1, reps: r1 },
+              set2: { weight: w2, singleWeight: single2, reps: r2 }
+            });
+          }
+          return;
+        }
+
+        if (id === 'curls') {
+          const variant = activeContainer.querySelector('#curls-variant-val')?.value || 'Dumbbell Curls';
+          const isDb = variant === 'Dumbbell Curls';
+          const single1 = isDb ? getDoubledInputValue('curls', 1) : null;
+          const single2 = isDb ? getDoubledInputValue('curls', 2) : null;
+          const w1 = isDb
+            ? updateDoubledWeight('curls', 1)
+            : (activeContainer.querySelector('#curls-1-cable-wrap input[data-ex="curls"][data-set="1"]')?.value.trim() || null);
+          const w2 = isDb
+            ? updateDoubledWeight('curls', 2)
+            : (activeContainer.querySelector('#curls-2-cable-wrap input[data-ex="curls"][data-set="2"]')?.value.trim() || null);
+          const r1 = activeContainer.querySelector('[data-reps="curls-1"] .rep-circle.selected')?.dataset.rep || null;
+          const r2 = activeContainer.querySelector('[data-reps="curls-2"] .rep-circle.selected')?.dataset.rep || null;
+
+          if (w1 || r1 || w2 || r2) {
+            data.push({
+              id,
+              name: variant,
+              variant,
+              set1: { weight: w1, singleWeight: single1, reps: r1 },
+              set2: { weight: w2, singleWeight: single2, reps: r2 }
+            });
+          }
+          return;
+        }
+
+        if (id === 'leglifts') {
+          const s1Straight = activeContainer.querySelector('#leglifts-1-straight')?.value.trim() || null;
+          const s1Bent = activeContainer.querySelector('#leglifts-1-bent')?.value.trim() || null;
+          const s2Straight = activeContainer.querySelector('#leglifts-2-straight')?.value.trim() || null;
+          const s2Bent = activeContainer.querySelector('#leglifts-2-bent')?.value.trim() || null;
+
+          if (s1Straight || s1Bent || s2Straight || s2Bent) {
+            data.push({
+              id,
+              name: 'Abs',
+              isLegLifts: true,
+              set1: { straight: s1Straight, bent: s1Bent },
+              set2: { straight: s2Straight, bent: s2Bent }
+            });
+          }
+          return;
+        }
+
+        const w1 = activeContainer.querySelector(`input:not([type="hidden"])[data-ex="${id}"][data-set="1"]`)?.value.trim() || null;
+        const w2 = activeContainer.querySelector(`input:not([type="hidden"])[data-ex="${id}"][data-set="2"]`)?.value.trim() || null;
+        const r1 = activeContainer.querySelector(`[data-reps="${id}-1"] .rep-circle.selected`)?.dataset.rep || null;
+        const r2 = activeContainer.querySelector(`[data-reps="${id}-2"] .rep-circle.selected`)?.dataset.rep || null;
+
+        if (w1 || r1 || w2 || r2) {
+          data.push({
+            id,
+            name: EXERCISE_NAMES[id] || id,
+            set1: { weight: w1, reps: r1 },
+            set2: { weight: w2, reps: r2 }
+          });
+        }
+      });
+
+      if (!data.length) {
+        alert(`Log at least one set for ${activeDay === 'day1' ? 'Day 1' : 'Day 2'} before completing your workout.`);
+        return;
+      }
+
+      const logs = JSON.parse(localStorage.getItem(STORAGE_KEY) || '[]');
+      logs.push({
+        id: Date.now(),
+        date: new Date().toISOString(),
+        day: activeDay,
+        data
+      });
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(logs));
+      setTab('history');
+    }
+
+    function formatSetSummary(ex, setObj) {
+      if (!setObj) return '—';
+
+      if (ex.isLegLifts) {
+        const parts = [];
+        if (setObj.straight) parts.push(`Straight: ${setObj.straight}`);
+        if (setObj.bent) parts.push(`Bent: ${setObj.bent}`);
+        return parts.length ? parts.join(', ') : '—';
+      }
+
+      if (ex.repsOnly) {
+        return setObj.reps ? `${setObj.reps} reps` : '—';
+      }
+
+      if (!setObj.weight && !setObj.reps) return '—';
+      const weightLabel = setObj.weight ? `${setObj.weight} lbs` : 'BW';
+      return setObj.reps ? `${weightLabel} × ${setObj.reps}` : weightLabel;
+    }
+
+    function renderHistory(){
+      const container = document.getElementById('history-list');
+      if (!container) return;
+      const logs = JSON.parse(localStorage.getItem(STORAGE_KEY) || '[]').slice().reverse();
+
+      if (!logs.length) {
+        container.innerHTML = `<div class="bg-white rounded-2xl p-6 text-center text-gray-500 text-sm">No workouts saved yet. Complete a session on Day 1 or Day 2 to see it here.</div>`;
+        return;
+      }
+
+      container.innerHTML = `<div class="day-accordion">` + logs.map((log, idx) => {
+        const d = new Date(log.date);
+        const dateStr = d.toLocaleDateString(undefined, { weekday: 'short', month: 'short', day: 'numeric', year: 'numeric' });
+        const dayLabel = log.day === 'day1' ? 'Day 1' : 'Day 2';
+        const allowedIds = new Set(DAY_EXERCISES[log.day] || []);
+        const filteredData = (log.data || []).filter(ex => !allowedIds.size || allowedIds.has(ex.id));
+
+        const rows = filteredData.map(ex => {
+          const s1 = formatSetSummary(ex, ex.set1);
+          const s2 = formatSetSummary(ex, ex.set2);
+
+          return `
+            <div class="exercise-row">
+              <div>
+                <div class="exercise-name text-sm text-gray-900">${ex.name || EXERCISE_NAMES[ex.id] || ex.id}</div>
+              </div>
+              <div class="flex gap-2 flex-wrap justify-end">
+                <span class="small-pill">S1: ${s1}</span>
+                <span class="small-pill">S2: ${s2}</span>
+              </div>
+            </div>
+          `;
+        }).join('');
+
+        return `
+          <div class="day-item">
+            <button type="button" class="day-button" onclick="this.nextElementSibling.classList.toggle('open')">
+              <div>
+                <div class="day-header text-gray-900">${dayLabel} — ${dateStr}</div>
+                <div class="meta">${filteredData.length} exercises logged</div>
+              </div>
+              <span class="text-gray-400 text-sm">▼</span>
+            </button>
+            <div class="day-details ${idx === 0 ? 'open' : ''}">
+              ${rows}
+            </div>
+          </div>
+        `;
+      }).join('') + `</div>`;
+    }
+
+    document.getElementById('expand-all')?.addEventListener('click', () => {
+      document.querySelectorAll('#history-list .day-details').forEach(el => el.classList.add('open'));
+    });
+
+    document.getElementById('collapse-all')?.addEventListener('click', () => {
+      document.querySelectorAll('#history-list .day-details').forEach(el => el.classList.remove('open'));
+    });
+
+    // Initialize on load
+    makeRepFocusable();
+    markRecommendedReps();
+    loadPreviousWeights();
+  </script>
+</body>
+</html>
